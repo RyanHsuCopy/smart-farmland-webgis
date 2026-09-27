@@ -260,6 +260,21 @@ mapScene.addEventListener("pointermove", event => { if (!dragging) return; trans
 mapScene.addEventListener("pointerup", () => { dragging = false; });
 
 $("#globalDispatch").addEventListener("click", () => openMission());
+$("#loginButton").addEventListener("click", () => {
+  $("#toast b").textContent = "用户登录";
+  $("#toast small").textContent = "统一身份认证入口已就绪";
+  $("#toast").classList.add("show");
+  setTimeout(() => $("#toast").classList.remove("show"), 2800);
+});
+$("#fullscreenButton").addEventListener("click", async () => {
+  if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
+  else await document.exitFullscreen?.();
+});
+document.addEventListener("fullscreenchange", () => {
+  const active = Boolean(document.fullscreenElement);
+  $("#fullscreenButton span").textContent = active ? "退出全屏" : "全屏";
+  $("#fullscreenButton").setAttribute("aria-label", active ? "退出全屏" : "进入全屏");
+});
 $("#closeModal").addEventListener("click", closeMission);
 $("#cancelModal").addEventListener("click", closeMission);
 $("#missionModal").addEventListener("click", event => { if (event.target === $("#missionModal")) closeMission(); });
