@@ -16,6 +16,30 @@ const constructionData = {
   T14: { score: 72, grade: "中", flatness: 4.2, plough: 24, irrigation: 79, road: 82, facility: "18 / 23", drainage: 70, boundary: 90, acceptance: 74, issues: 4, issue: "西北田块排水坡降不足", location: "西北角 P-07", severity: "预警", progress: 31, owner: "建设整改专班", deadline: "09-28 09:00" }
 };
 
+const understandingProfiles = {
+  crop: {
+    title: "作物三维建模",
+    short: "作物三维",
+    description: "融合低空影像、激光点云与光谱特征，恢复冠层表面、株高、叶倾角及群体空间结构。",
+    layers: ["冠层表面", "株高体", "叶倾角", "群体结构"],
+    score: 94
+  },
+  construction: {
+    title: "农田建设要素三维建模",
+    short: "建设要素三维",
+    description: "重建田面高程、沟渠、机耕路、泵站与地块边界，为建设质量诊断提供可量测三维底座。",
+    layers: ["田面高程", "沟渠管网", "田间道路", "设施构筑物"],
+    score: 91
+  }
+};
+
+const modelMethods = {
+  mesh: { label: "Mesh", tag: "可量测网格", description: "以三角网表达稳定几何，可直接开展长度、面积、体积与高差量测。", stats: [["三角面", "2.48M"], ["纹理", "8K"], ["几何精度", "2.6 cm"], ["更新", "09:18"]] },
+  oblique: { label: "倾斜摄影", tag: "实景纹理", description: "利用多视角航摄影像恢复高真实感实景模型，适合地块与设施全貌巡查。", stats: [["有效影像", "428 张"], ["航向重叠", "82%"], ["地面分辨率", "1.9 cm"], ["更新", "09:22"]] },
+  "3dgs": { label: "3DGS", tag: "实时新视角", description: "以三维高斯快速表达复杂冠层与设施细节，支持流畅漫游和多视角复核。", stats: [["高斯点", "1.86M"], ["实时渲染", "62 FPS"], ["PSNR", "31.8 dB"], ["更新", "09:26"]] },
+  world: { label: "世界模型", tag: "时空推演", description: "将观测、几何与农事过程统一到可预测状态空间，用于未来场景推演与作业决策。", stats: [["状态变量", "24 项"], ["预测时长", "72 h"], ["推演场景", "8 组"], ["更新", "实时"]] }
+};
+
 const recommendedDevice = { T06: "UAV-02", T03: "UAV-02", T02: "UAV-02", T01: "QD-01", T09: "UGV-01", T14: "UGV-01" };
 
 const operationProfiles = {
@@ -26,6 +50,7 @@ const operationProfiles = {
 
 const sectionMeta = {
   perception: ["多源感知总览", "地块实时感知"],
+  understanding: ["农田状态理解", "农田状态理解"],
   diagnosis: ["农田状态诊断", "农田状态诊断"],
   operations: ["精准作业调度", "处方与路径规划"],
   equipment: ["装备协同管控", "智能装备支撑"]
@@ -35,6 +60,8 @@ let currentField = "T06";
 let currentSection = "perception";
 let currentDevice = recommendedDevice[currentField];
 let diagnosisMode = "crop";
+let understandingDomain = "crop";
+let understandingMethod = "3dgs";
 let mapScale = 1;
 let translate = { x: 0, y: 0 };
 let dragging = false;
@@ -85,6 +112,66 @@ function perceptionPanel(data) {
       <div class="sensor-row"><b>UAV-RGB 可见光相机</b><span>2.4 cm</span><em>已同步</em></div>
       <div class="sensor-row"><b>土壤 / 气象 / 虫情节点</b><span>31 台</span><em class="${data.disease > 35 ? "warn" : ""}">${data.disease > 35 ? "1 项关注" : "在线"}</em></div>
     </div>`;
+}
+
+function modelGraphic(domain, method) {
+  const grid = Array.from({ length: 7 }, (_, index) => `<path d="M${34 + index * 45} 150 178 78 ${326 - index * 45} 150"/>`).join("") +
+    Array.from({ length: 5 }, (_, index) => `<path d="M${46 + index * 20} ${144 - index * 13}H${314 - index * 20}"/>`).join("");
+  const cropRows = Array.from({ length: 18 }, (_, index) => {
+    const row = Math.floor(index / 6);
+    const col = index % 6;
+    const x = 82 + col * 39 + row * 13;
+    const y = 126 - row * 24 - (col % 2) * 3;
+    const h = 20 + ((index * 7) % 18);
+    return `<g class="crop-stem"><path d="M${x} ${y}v-${h}"/><path d="M${x} ${y-h+8}l-8-7M${x} ${y-h+12}l9-8"/><circle cx="${x}" cy="${y-h}" r="2.4"/></g>`;
+  }).join("");
+  const construction = `<g class="construction-shape"><path class="field-surface" d="M62 133 170 79 303 124 190 163Z"/><path class="road-shape" d="M80 139 98 147 225 89 207 83Z"/><path class="ditch-shape" d="M178 82 186 78 311 122 302 126Z"/><path class="ditch-shape" d="M62 132 71 128 194 160 188 165Z"/><path class="facility-shape" d="M234 92v-30l25-12 27 10v32l-27 13Z"/><path class="facility-roof" d="m234 62 25-13 27 11-27 14Z"/><path d="M112 119v-19l19-9 20 8v20"/></g>`;
+  const gaussians = Array.from({ length: 52 }, (_, index) => {
+    const x = 64 + ((index * 47) % 242);
+    const y = 58 + ((index * 29) % 86);
+    const r = 2 + (index % 4);
+    return `<circle class="gaussian-point gp-${index % 4}" cx="${x}" cy="${y}" r="${r}" style="--delay:${(index % 9) * -.18}s"/>`;
+  }).join("");
+  const methodLayer = method === "mesh"
+    ? `<g class="mesh-lines"><path d="M61 133 111 105 163 139 214 104 303 124M111 105l59-26 44 25 45-54M163 139l27 24 24-59 89 20M71 128l41-9 76 46M170 79l20 84"/></g>`
+    : method === "oblique"
+      ? `<g class="camera-layer"><g transform="translate(46 47)"><path d="m0 0 18 5-6 13-18-5Z"/><path d="m7 15 39 58M12 12l78 46"/></g><g transform="translate(299 39)"><path d="m0 0 18 6-7 13-18-6Z"/><path d="m4 16-36 58M11 14l-72 48"/></g></g>`
+      : method === "3dgs"
+        ? `<g class="gaussian-cloud">${gaussians}</g>`
+        : `<g class="world-layer"><path class="future ghost-one" d="M56 129 168 73 309 119 190 166Z"/><path class="future ghost-two" d="M51 124 166 66 315 114 190 169Z"/><path class="time-arrow" d="M71 45h218m0 0-13-8m13 8-13 8"/><text x="71" y="35">T0 观测</text><text x="244" y="35">T+72h 推演</text><circle cx="137" cy="45" r="3"/><circle cx="204" cy="45" r="3"/></g>`;
+  return `<svg viewBox="0 0 360 190" aria-hidden="true">
+    <defs><linearGradient id="modelGround" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#164537"/><stop offset="1" stop-color="#0d261e"/></linearGradient><filter id="pointGlow"><feGaussianBlur stdDeviation="2.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <g class="model-grid">${grid}</g><path class="model-ground" d="M45 150 178 78 316 149 188 179Z"/>
+    ${domain === "crop" ? `<g class="crop-model">${cropRows}</g>` : construction}
+    ${methodLayer}<g class="axis"><path d="M28 163h28M28 163v-25M28 163l-13 8"/><text x="58" y="166">X</text><text x="25" y="134">Z</text><text x="7" y="179">Y</text></g>
+  </svg>`;
+}
+
+function understandingPanel(data) {
+  const profile = understandingProfiles[understandingDomain];
+  const method = modelMethods[understandingMethod];
+  const score = Math.max(84, profile.score - (currentField === "T14" ? 6 : currentField === "T02" ? 3 : 0));
+  return `
+    <div class="understanding-switch" role="tablist" aria-label="农田状态理解对象">
+      <button class="${understandingDomain === "crop" ? "active" : ""}" data-understanding-domain="crop" role="tab" aria-selected="${understandingDomain === "crop"}"><span>01</span><b>作物三维建模</b><small>冠层 · 株型 · 群体</small></button>
+      <button class="${understandingDomain === "construction" ? "active" : ""}" data-understanding-domain="construction" role="tab" aria-selected="${understandingDomain === "construction"}"><span>02</span><b>农田建设要素三维建模</b><small>田面 · 渠路 · 设施</small></button>
+    </div>
+    <div class="field-summary model-summary"><div><h3>${currentField} · ${profile.title}</h3><p>${data.crop} · ${data.area} 亩 · 多源空间配准完成</p></div><div class="health-score" style="background:conic-gradient(var(--cyan) 0 ${score}%,#1b332b ${score}%)"><span>${score}</span></div></div>
+    <div class="model-source-strip"><span>RGB</span><span>LiDAR</span><span>多光谱</span><span>RTK</span><em>四源融合</em></div>
+    <div class="section-label"><b>三维建模方法</b><small>按需切换表达</small></div>
+    <div class="model-methods" role="tablist" aria-label="三维建模方法">
+      ${Object.entries(modelMethods).map(([key, item]) => `<button class="${understandingMethod === key ? "active" : ""}" data-model-method="${key}" role="tab" aria-selected="${understandingMethod === key}"><b>${item.label}</b><small>${item.tag}</small></button>`).join("")}
+    </div>
+    <div class="model-viewport domain-${understandingDomain} method-${understandingMethod}" aria-label="${currentField} ${profile.title} ${method.label} 三维预览">
+      ${modelGraphic(understandingDomain, understandingMethod)}
+      <div class="model-view-head"><span><i></i>LIVE MODEL</span><b>${method.label}</b></div>
+      <div class="model-view-foot"><span>${profile.short}</span><span>LOD 02</span><span>1 : 500</span></div>
+    </div>
+    <div class="model-stats">${method.stats.map(([label, value]) => `<article><span>${label}</span><b>${value}</b></article>`).join("")}</div>
+    <div class="section-label"><b>语义模型图层</b><small>点击控制显示</small></div>
+    <div class="model-layers">${profile.layers.map((layer, index) => `<button data-model-layer="${index}" aria-pressed="true"><i></i><span>${layer}</span><b>${index === 0 ? "主层" : "已加载"}</b></button>`).join("")}</div>
+    <div class="model-insight"><span>理解结果</span><p>${profile.description} 当前采用 <b>${method.label}</b> 表达，可作为下一步农田状态诊断的空间依据。</p></div>
+    <button class="dispatch-button" data-action="model-build">启动 ${currentField} · ${method.label} 重建任务 →</button>`;
 }
 
 function cropHealthDiagnosis(data) {
@@ -207,6 +294,7 @@ function renderSidePanel() {
   $("#sideTitle").textContent = sectionMeta[currentSection][1];
   $("#sectionTitle").textContent = sectionMeta[currentSection][0];
   if (currentSection === "perception") sidePanel.innerHTML = perceptionPanel(data);
+  if (currentSection === "understanding") sidePanel.innerHTML = understandingPanel(data);
   if (currentSection === "diagnosis") sidePanel.innerHTML = diagnosisPanel(data);
   if (currentSection === "operations") sidePanel.innerHTML = operationsPanel(data);
   if (currentSection === "equipment") sidePanel.innerHTML = equipmentPanel();
@@ -215,6 +303,7 @@ function renderSidePanel() {
 
 function switchSection(section) {
   if (section === "operations" && currentSection !== "operations") currentDevice = recommendedDevice[currentField];
+  if (section === "understanding" && currentSection !== "understanding") { understandingDomain = "crop"; understandingMethod = "3dgs"; }
   if (section === "diagnosis" && currentSection !== "diagnosis") diagnosisMode = "crop";
   currentSection = section;
   document.body.dataset.section = section;
@@ -241,6 +330,13 @@ function bindDynamicActions() {
     $("#doseValue").textContent = `${Number(event.target.value).toFixed(decimals)} ${event.target.dataset.unit}`;
   });
   $$('[data-device-choice]').forEach(button => button.addEventListener("click", () => { currentDevice = button.dataset.deviceChoice; renderSidePanel(); }));
+  $$('[data-understanding-domain]').forEach(button => button.addEventListener("click", () => { understandingDomain = button.dataset.understandingDomain; renderSidePanel(); }));
+  $$('[data-model-method]').forEach(button => button.addEventListener("click", () => { understandingMethod = button.dataset.modelMethod; renderSidePanel(); }));
+  $$('[data-model-layer]').forEach(button => button.addEventListener("click", () => {
+    const visible = button.getAttribute("aria-pressed") !== "false";
+    button.setAttribute("aria-pressed", String(!visible));
+    button.classList.toggle("off", visible);
+  }));
   $$('[data-diagnosis-view]').forEach(button => button.addEventListener("click", () => { diagnosisMode = button.dataset.diagnosisView; renderSidePanel(); }));
   $$(".segmented button").forEach(button => button.addEventListener("click", () => { $$(".segmented button").forEach(item => item.classList.remove("active")); button.classList.add("active"); }));
   $$("[data-action='diagnosis-dispatch'], [data-action='operation-dispatch']").forEach(button => button.addEventListener("click", () => openMission(currentSection === "operations" ? currentDevice : recommendedDevice[currentField])));
@@ -257,6 +353,17 @@ function bindDynamicActions() {
     $("#toast b").textContent = "整改工单已生成";
     $("#toast small").textContent = `QT-${currentField}-0927 · 已派发至${quality.owner}`;
     $("#toast").classList.add("show");
+    setTimeout(() => $("#toast").classList.remove("show"), 3200);
+  });
+  $("[data-action='model-build']")?.addEventListener("click", () => {
+    const profile = understandingProfiles[understandingDomain];
+    const method = modelMethods[understandingMethod];
+    $("#toast b").textContent = "三维重建任务已创建";
+    $("#toast small").textContent = `${currentField} · ${profile.title} · ${method.label}`;
+    $("#toast").classList.add("show");
+    const feed = $("#activityFeed");
+    feed.insertAdjacentHTML("afterbegin", `<article><span class="task-icon model-task">3D</span><div><b>${currentField} ${method.label} 三维重建</b><small>${profile.short} · 数据校核与特征匹配</small></div><em class="status-tag running">构建中</em><div class="task-meta"><span>进度<b>12%</b></span><span>数据源<b>4 类</b></span><span>队列<b>#1</b></span></div><div class="task-progress"><i style="--task-progress:12%"></i></div></article>`);
+    while (feed.children.length > 3) feed.lastElementChild.remove();
     setTimeout(() => $("#toast").classList.remove("show"), 3200);
   });
   $$(".mini-dispatch").forEach(button => button.addEventListener("click", () => openMission(button.dataset.device)));
@@ -303,7 +410,7 @@ function registerWebMCP() {
   if (!context?.registerTool) return;
   const signal = new AbortController().signal;
   const safeRegister = tool => Promise.resolve(context.registerTool(tool, { signal })).catch(() => {});
-  safeRegister({ name: "read_field_status", title: "读取地块状态", description: "读取指定试验地块的实时感知、作物健康与农田建设质量诊断摘要。", inputSchema: { type: "object", properties: { fieldId: { type: "string", enum: Object.keys(fieldData) } }, required: ["fieldId"], additionalProperties: false }, annotations: { readOnlyHint: true, untrustedContentHint: false }, execute(input) { if (!fieldData[input?.fieldId]) throw new Error("地块编号无效"); return { fieldId: input.fieldId, ...fieldData[input.fieldId], construction: constructionData[input.fieldId] }; } });
+  safeRegister({ name: "read_field_status", title: "读取地块状态", description: "读取指定试验地块的实时感知、三维状态理解、作物健康与农田建设质量诊断摘要。", inputSchema: { type: "object", properties: { fieldId: { type: "string", enum: Object.keys(fieldData) } }, required: ["fieldId"], additionalProperties: false }, annotations: { readOnlyHint: true, untrustedContentHint: false }, execute(input) { if (!fieldData[input?.fieldId]) throw new Error("地块编号无效"); return { fieldId: input.fieldId, ...fieldData[input.fieldId], understanding: { domains: Object.keys(understandingProfiles), methods: Object.keys(modelMethods) }, construction: constructionData[input.fieldId] }; } });
   safeRegister({ name: "select_field", title: "选择地块", description: "在地图上选择地块并打开它的当前业务面板。", inputSchema: { type: "object", properties: { fieldId: { type: "string", enum: Object.keys(fieldData) }, section: { type: "string", enum: Object.keys(sectionMeta) } }, required: ["fieldId"], additionalProperties: false }, annotations: { readOnlyHint: false, untrustedContentHint: false }, execute(input) { selectField(input.fieldId); if (input.section) switchSection(input.section); return { selectedField: currentField, section: currentSection }; } });
   safeRegister({ name: "publish_operation_task", title: "发布作业任务", description: "向联网无人装备发布指定地块的作业任务，并在地图显示规划路径。", inputSchema: { type: "object", properties: { field: { type: "string", enum: Object.keys(fieldData) }, device: { type: "string", enum: ["UAV-02", "UGV-01", "QD-01"] }, type: { type: "string", enum: ["变量施药", "变量追肥", "分区灌溉", "多光谱巡检", "表型巡检", "病害复核"] } }, required: ["field", "device", "type"], additionalProperties: false }, annotations: { readOnlyHint: false, untrustedContentHint: false }, execute(input) { if (!fieldData[input?.field]) throw new Error("地块编号无效"); return publishMission(input); } });
 }
