@@ -252,6 +252,12 @@ function deviceIcon(type) {
   return `<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="12" y="7" width="24" height="20" rx="4"/><path d="M24 7V2M18 12h12M18 17h12M18 22h7M8 7a6 6 0 0 1 6-6M40 7a6 6 0 0 0-6-6"/><circle cx="31" cy="22" r="2"/></svg>`;
 }
 
+function activityVisual(type, label) {
+  if (type === "MODEL") return `<span class="task-visual model-task"><svg viewBox="0 0 64 46" aria-hidden="true"><path class="scene-line" d="M5 38 32 24l27 14M12 33V18l20-10 21 10v15M12 18l20 11 21-11M32 29V8"/><path class="route" d="M7 9h48m0 0-7-5m7 5-7 5"/><circle cx="20" cy="23" r="2"/><circle cx="43" cy="23" r="2"/></svg><b>${label}</b></span>`;
+  const tone = type === "UGV" ? "ugv" : type === "QD" ? "dog" : type === "IOT" ? "iot" : "uav";
+  return `<span class="task-visual ${tone}">${deviceIcon(type)}<b>${label}</b></span>`;
+}
+
 function operationsPanel(data) {
   const profile = operationProfiles[currentDevice];
   const adjustedBase = currentDevice === "UAV-02" ? (data.disease > 35 ? 1.18 : profile.base) : currentDevice === "UGV-01" ? (Number(data.ec) > .55 ? 15.5 : profile.base) : profile.base;
@@ -362,8 +368,8 @@ function bindDynamicActions() {
     $("#toast small").textContent = `${currentField} · ${profile.title} · ${method.label}`;
     $("#toast").classList.add("show");
     const feed = $("#activityFeed");
-    feed.insertAdjacentHTML("afterbegin", `<article><span class="task-icon model-task">3D</span><div><b>${currentField} ${method.label} 三维重建</b><small>${profile.short} · 数据校核与特征匹配</small></div><em class="status-tag running">构建中</em><div class="task-meta"><span>进度<b>12%</b></span><span>数据源<b>4 类</b></span><span>队列<b>#1</b></span></div><div class="task-progress"><i style="--task-progress:12%"></i></div></article>`);
-    while (feed.children.length > 3) feed.lastElementChild.remove();
+    feed.insertAdjacentHTML("afterbegin", `<article>${activityVisual("MODEL", "三维重建")}<div><b>${currentField} ${method.label} 三维重建</b><small>${profile.short} · 数据校核与特征匹配</small></div><em class="status-tag running">构建中</em><div class="task-meta"><span>进度<b>12%</b></span><span>数据源<b>4 类</b></span><span>队列<b>#1</b></span></div><div class="task-progress"><i style="--task-progress:12%"></i></div></article>`);
+    while (feed.children.length > 4) feed.lastElementChild.remove();
     setTimeout(() => $("#toast").classList.remove("show"), 3200);
   });
   $$(".mini-dispatch").forEach(button => button.addEventListener("click", () => openMission(button.dataset.device)));
@@ -398,8 +404,8 @@ function publishMission(details = {}) {
   $("#toast small").textContent = `指令已发送至 ${device} · ${field}`;
   $("#toast").classList.add("show");
   const feed = $("#activityFeed");
-  feed.insertAdjacentHTML("afterbegin", `<article><span class="task-icon uav">NEW</span><div><b>${device} ${type}</b><small>${field} · 指令已接收，等待起航</small></div><em class="status-tag running">已下发</em><div class="task-meta"><span>进度<b>6%</b></span><span>校核<b>通过</b></span><span>队列<b>#1</b></span></div><div class="task-progress"><i style="--task-progress:6%"></i></div></article>`);
-  while (feed.children.length > 3) feed.lastElementChild.remove();
+  feed.insertAdjacentHTML("afterbegin", `<article>${activityVisual(device.split("-")[0], "新任务")}<div><b>${device} ${type}</b><small>${field} · 指令已接收，等待起航</small></div><em class="status-tag running">已下发</em><div class="task-meta"><span>进度<b>6%</b></span><span>校核<b>通过</b></span><span>队列<b>#1</b></span></div><div class="task-progress"><i style="--task-progress:6%"></i></div></article>`);
+  while (feed.children.length > 4) feed.lastElementChild.remove();
   closeMission();
   setTimeout(() => $("#toast").classList.remove("show"), 3200);
   return { taskId: `TASK-${Date.now().toString().slice(-6)}`, status: "dispatched", field, device, type };
@@ -454,7 +460,7 @@ $("#closeModal").addEventListener("click", closeMission);
 $("#cancelModal").addEventListener("click", closeMission);
 $("#missionModal").addEventListener("click", event => { if (event.target === $("#missionModal")) closeMission(); });
 $("#missionForm").addEventListener("submit", event => { event.preventDefault(); publishMission(); });
-$("#openQueue").addEventListener("click", () => { $("#toast b").textContent = "任务队列已同步"; $("#toast small").textContent = "当前 2 个任务执行中，1 个待处置"; $("#toast").classList.add("show"); setTimeout(() => $("#toast").classList.remove("show"), 2800); });
+$("#openQueue").addEventListener("click", () => { $("#toast b").textContent = "任务队列已同步"; $("#toast small").textContent = "当前 3 个任务执行中，1 个待处置"; $("#toast").classList.add("show"); setTimeout(() => $("#toast").classList.remove("show"), 2800); });
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeMission(); });
 
 updateClock();

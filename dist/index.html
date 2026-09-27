@@ -98,7 +98,7 @@
           <div class="kpi"><small>监测面积</small><b>560.44 <em>亩</em></b></div>
           <div class="kpi"><small>在线节点</small><b>47 <em>/ 49</em></b></div>
           <div class="kpi"><small>今日预警</small><b class="warn-text">3 <em>项</em></b></div>
-          <div class="kpi"><small>执行任务</small><b>2 <em>个</em></b></div>
+          <div class="kpi"><small>执行任务</small><b>3 <em>个</em></b></div>
         </div>
       </section>
 
@@ -188,17 +188,18 @@
         <section class="activity-bar" aria-label="任务运行状态">
           <div class="activity-title"><span class="live-dot"></span><div><b>运行态势</b><small>自动刷新 · 30s</small></div><em>总体平稳</em></div>
           <div class="activity-overview" aria-label="运行态势摘要">
-            <span><small>执行中</small><b>2</b></span>
-            <span><small>待命装备</small><b>3</b></span>
-            <span><small>今日告警</small><b class="warn-text">3</b></span>
-            <span><small>回传时延</small><b>32<em>ms</em></b></span>
+            <span><i class="overview-graphic running"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m10 8 6 4-6 4Z"/></svg></i><small>执行中</small><b>3</b></span>
+            <span><i class="overview-graphic standby"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="10" rx="3"/><path d="M8 7V4h8v3M8 17v3M16 17v3M8 12h8"/></svg></i><small>待命装备</small><b>2</b></span>
+            <span><i class="overview-graphic warning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 17H3L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg></i><small>今日告警</small><b class="warn-text">3</b></span>
+            <span><i class="overview-graphic latency"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a10 10 0 0 1 16 0M7 18a6 6 0 0 1 10 0M10 20a2.5 2.5 0 0 1 4 0"/></svg></i><small>回传时延</small><b>32<em>ms</em></b></span>
           </div>
           <div class="activity-feed" id="activityFeed">
-            <article><span class="task-icon uav">UAV</span><div><b>UAV-02 多光谱巡航</b><small>T03 → T06 · 预计 10:18 完成</small></div><em class="status-tag running">执行中</em><div class="task-meta"><span>进度<b>68%</b></span><span>电量<b>86%</b></span><span>航程<b>4.8 km</b></span></div><div class="task-progress"><i style="--task-progress:68%"></i></div></article>
-            <article><span class="task-icon iot">IOT</span><div><b>T14 墒情阈值预警</b><small>根区含水率 21.9% · 持续 26 min</small></div><em class="status-tag warning">待处置</em><div class="task-meta"><span>阈值<b>24%</b></span><span>当前<b>21.9%</b></span><span>节点<b>S-14</b></span></div><div class="task-progress warning"><i style="--task-progress:76%"></i></div></article>
-            <article><span class="task-icon ugv">UGV</span><div><b>UGV-01 精准施肥</b><small>T09 · 预计 10:32 完成</small></div><em class="status-tag running">执行中</em><div class="task-meta"><span>进度<b>42%</b></span><span>已作业<b>18.6亩</b></span><span>剩余<b>25 min</b></span></div><div class="task-progress"><i style="--task-progress:42%"></i></div></article>
+            <article><span class="task-visual uav"><svg viewBox="0 0 64 46" aria-hidden="true"><path class="scene-line" d="M3 38c13-7 24 5 36-2s16-3 22-6"/><path class="route" d="M8 12c12 8 30-5 46 7"/><g class="machine"><path d="M24 20h16l4 4-4 4H24l-4-4 4-4Z"/><path d="m24 22-11-7m27 7 11-7m-27 11-11 7m27-7 11 7"/><circle cx="12" cy="14" r="4"/><circle cx="52" cy="14" r="4"/></g></svg><b>低空遥感</b></span><div><b>UAV-02 多光谱巡航</b><small>T03 → T06 · 预计 10:18 完成</small></div><em class="status-tag running">执行中</em><div class="task-meta"><span>进度<b>68%</b></span><span>电量<b>86%</b></span><span>航程<b>4.8 km</b></span></div><div class="task-progress"><i style="--task-progress:68%"></i></div></article>
+            <article><span class="task-visual iot"><svg viewBox="0 0 64 46" aria-hidden="true"><path class="scene-line" d="M3 33h58M8 38h48M14 43h36"/><g class="machine"><path d="M30 12h8v23h-8Z"/><path d="M34 12V6M27 9a10 10 0 0 1 14 0M23 5a16 16 0 0 1 22 0"/><path d="M21 25c4-4 8-4 12 0s8 4 12 0"/></g></svg><b>墒情监测</b></span><div><b>T14 墒情阈值预警</b><small>根区含水率 21.9% · 持续 26 min</small></div><em class="status-tag warning">待处置</em><div class="task-meta"><span>阈值<b>24%</b></span><span>当前<b>21.9%</b></span><span>节点<b>S-14</b></span></div><div class="task-progress warning"><i style="--task-progress:76%"></i></div></article>
+            <article><span class="task-visual ugv"><svg viewBox="0 0 64 46" aria-hidden="true"><path class="scene-line" d="M3 38h58M7 32h50M11 26h42"/><g class="machine"><path d="M14 27h35l7 6H9l5-6Z"/><path d="M21 27V15h21l7 12M35 15V9h7"/><circle cx="20" cy="35" r="5"/><circle cx="46" cy="35" r="5"/></g></svg><b>变量作业</b></span><div><b>UGV-01 精准施肥</b><small>T09 · 预计 10:32 完成</small></div><em class="status-tag running">执行中</em><div class="task-meta"><span>进度<b>42%</b></span><span>已作业<b>18.6亩</b></span><span>剩余<b>25 min</b></span></div><div class="task-progress"><i style="--task-progress:42%"></i></div></article>
+            <article><span class="task-visual dog"><svg viewBox="0 0 64 46" aria-hidden="true"><path class="scene-line" d="M4 39c9-8 16-1 25-7s17-3 31-10"/><path class="route" d="M8 12c13 2 18 13 30 9s14-10 21-8"/><g class="machine"><rect x="20" y="17" width="25" height="14" rx="4"/><path d="m22 29-7 11m14-9-2 10m11-10 3 10m4-12 8 9M45 20l7-4v9h-7"/><circle cx="49" cy="19" r="1.5"/></g></svg><b>自主巡检</b></span><div><b>QD-01 机器狗巡检</b><small>T01 北侧田埂 · 预计 10:26 完成</small></div><em class="status-tag running">巡检中</em><div class="task-meta"><span>进度<b>54%</b></span><span>电量<b>64%</b></span><span>里程<b>1.6 km</b></span></div><div class="task-progress dog-progress"><i style="--task-progress:54%"></i></div></article>
           </div>
-          <button class="queue-button" id="openQueue"><span class="queue-label">查看全部任务</span><b>12</b><i>→</i></button>
+          <button class="queue-button" id="openQueue"><span class="queue-label">查看全部任务</span><b>13</b><i>→</i></button>
         </section>
       </section>
     </main>
