@@ -7,6 +7,15 @@ const fieldData = {
   T14: { crop: "油菜试验田", area: "39.53", score: 67, moisture: "21.9", temp: "24.2", humidity: "54", ec: "0.41", ndvi: "0.58", ndre: "0.41", disease: 33, water: 76, phenotype: { height: 68, lai: 3.1, coverage: 61, chlorophyll: 37.4, density: 28.5, uniformity: 70, yield: 238 }, advice: "根区含水率持续低于阈值，已触发缺水预警。建议 2 小时内启动分区灌溉。" }
 };
 
+const constructionData = {
+  T06: { score: 91, grade: "优", flatness: 1.8, plough: 32, irrigation: 96, road: 94, facility: "22 / 23", drainage: 92, boundary: 98, acceptance: 89, issues: 1, issue: "西南支渠局部淤积", location: "西南侧 K0+180", severity: "关注", progress: 72, owner: "田间工程组", deadline: "09-29 18:00" },
+  T03: { score: 94, grade: "优", flatness: 1.4, plough: 34, irrigation: 98, road: 96, facility: "23 / 23", drainage: 96, boundary: 99, acceptance: 93, issues: 0, issue: "本期未发现建设质量缺陷", location: "全地块覆盖巡检", severity: "正常", progress: 100, owner: "质量巡检组", deadline: "已闭环" },
+  T02: { score: 76, grade: "中", flatness: 3.9, plough: 25, irrigation: 82, road: 86, facility: "19 / 23", drainage: 74, boundary: 91, acceptance: 78, issues: 3, issue: "东侧斗渠接缝渗漏", location: "东侧 K0+420", severity: "整改", progress: 43, owner: "水利施工组", deadline: "09-28 12:00" },
+  T01: { score: 89, grade: "良", flatness: 2.1, plough: 31, irrigation: 94, road: 91, facility: "21 / 23", drainage: 90, boundary: 96, acceptance: 88, issues: 1, issue: "北侧机耕路边坡轻微松动", location: "北侧道路 K0+095", severity: "关注", progress: 68, owner: "道路养护组", deadline: "09-30 10:00" },
+  T09: { score: 83, grade: "良", flatness: 2.8, plough: 29, irrigation: 88, road: 87, facility: "20 / 23", drainage: 84, boundary: 94, acceptance: 82, issues: 2, issue: "3 号涵管过水能力下降", location: "南侧排水口 C-03", severity: "整改", progress: 55, owner: "田间工程组", deadline: "09-29 16:00" },
+  T14: { score: 72, grade: "中", flatness: 4.2, plough: 24, irrigation: 79, road: 82, facility: "18 / 23", drainage: 70, boundary: 90, acceptance: 74, issues: 4, issue: "西北田块排水坡降不足", location: "西北角 P-07", severity: "预警", progress: 31, owner: "建设整改专班", deadline: "09-28 09:00" }
+};
+
 const recommendedDevice = { T06: "UAV-02", T03: "UAV-02", T02: "UAV-02", T01: "QD-01", T09: "UGV-01", T14: "UGV-01" };
 
 const operationProfiles = {
@@ -17,7 +26,7 @@ const operationProfiles = {
 
 const sectionMeta = {
   perception: ["多源感知总览", "地块实时感知"],
-  diagnosis: ["智能诊断研判", "作物健康诊断"],
+  diagnosis: ["农田状态诊断", "农田状态诊断"],
   operations: ["精准作业调度", "处方与路径规划"],
   equipment: ["装备协同管控", "智能装备支撑"]
 };
@@ -25,6 +34,7 @@ const sectionMeta = {
 let currentField = "T06";
 let currentSection = "perception";
 let currentDevice = recommendedDevice[currentField];
+let diagnosisMode = "crop";
 let mapScale = 1;
 let translate = { x: 0, y: 0 };
 let dragging = false;
@@ -77,7 +87,7 @@ function perceptionPanel(data) {
     </div>`;
 }
 
-function diagnosisPanel(data) {
+function cropHealthDiagnosis(data) {
   return `
     <div class="field-summary"><div><h3>${currentField} · ${data.crop}</h3><p>多光谱 + LiDAR + RGB + 环境融合诊断</p></div><div class="health-score" style="background:conic-gradient(${data.score < 75 ? "var(--orange)" : "var(--green)"} 0 ${data.score}%,#1b332b ${data.score}%)"><span>${data.score}</span></div></div>
     <div class="section-label"><b>作物表型信息</b><small>表型模型 V4.2</small></div>
@@ -97,6 +107,47 @@ function diagnosisPanel(data) {
     </div>
     <div class="advice-box"><b>诊断建议</b><p>${data.advice}</p></div>
     <button class="dispatch-button" data-action="diagnosis-dispatch">基于诊断生成作业方案 →</button>`;
+}
+
+function constructionQualityDiagnosis(data, quality) {
+  const scoreTone = quality.score < 80 ? "var(--orange)" : "var(--green)";
+  const severityClass = quality.severity === "正常" ? "normal" : quality.severity === "关注" ? "watch" : "alert";
+  return `
+    <div class="field-summary quality-summary"><div><h3>${currentField} · 建设质量</h3><p>${data.area} 亩 · 最近巡检 09-27 16:30</p></div><div class="health-score" style="background:conic-gradient(${scoreTone} 0 ${quality.score}%,#1b332b ${quality.score}%)"><span>${quality.score}</span></div></div>
+    <div class="quality-source-strip"><span>RTK 高程</span><span>LiDAR 点云</span><span>渠系 IoT</span><span>机器巡检</span></div>
+    <div class="section-label"><b>农田建设质量指标</b><small>综合等级 ${quality.grade}</small></div>
+    <div class="construction-metrics">
+      <article><span>田面平整误差<em>RTK</em></span><b>${quality.flatness}<small> cm</small></b><p>验收阈值 ≤ 3.0 cm</p></article>
+      <article><span>耕作层厚度<em>LiDAR</em></span><b>${quality.plough}<small> cm</small></b><p>目标厚度 ≥ 25 cm</p></article>
+      <article><span>排灌通达率<em>IoT</em></span><b>${quality.irrigation}<small>%</small></b><p>渠系水位与流量联测</p></article>
+      <article><span>道路完好率<em>巡检</em></span><b>${quality.road}<small>%</small></b><p>机耕路可达性评价</p></article>
+    </div>
+    <div class="facility-strip"><span>设施验收<b>${quality.facility}</b></span><span>待整改问题<b class="${quality.issues ? "warn-text" : ""}">${quality.issues} 项</b></span></div>
+    <div class="section-label"><b>建设要素监测</b><small>按地块动态更新</small></div>
+    <div class="quality-bars">
+      <div><span>排水能力</span><b>${quality.drainage}%</b><i><em style="width:${quality.drainage}%"></em></i></div>
+      <div><span>田块边界完整度</span><b>${quality.boundary}%</b><i><em style="width:${quality.boundary}%"></em></i></div>
+      <div><span>工程验收完成度</span><b>${quality.acceptance}%</b><i><em style="width:${quality.acceptance}%"></em></i></div>
+    </div>
+    <div class="section-label"><b>问题点位与整改监管</b><small>${quality.issues ? "持续跟踪" : "本期已闭环"}</small></div>
+    <article class="quality-issue ${severityClass}">
+      <div class="quality-issue-head"><span>${quality.severity}</span><b>${quality.issue}</b></div>
+      <p><i>定位</i>${currentField} · ${quality.location}</p>
+      <p><i>来源</i>机器狗巡检 + 工程影像复核</p>
+      <div class="rectification-line"><span>整改进度</span><b>${quality.progress}%</b></div>
+      <div class="rectification-progress"><i style="width:${quality.progress}%"></i></div>
+      <div class="quality-owner"><span>责任单位<b>${quality.owner}</b></span><span>完成时限<b>${quality.deadline}</b></span></div>
+    </article>
+    <div class="quality-actions"><button data-action="quality-locate">定位问题点</button><button class="primary" data-action="quality-workorder">生成整改工单 →</button></div>`;
+}
+
+function diagnosisPanel(data) {
+  return `
+    <div class="diagnosis-switch" role="tablist" aria-label="农田状态诊断分类">
+      <button class="${diagnosisMode === "crop" ? "active" : ""}" data-diagnosis-view="crop" role="tab" aria-selected="${diagnosisMode === "crop"}"><span>01</span><b>作物健康诊断</b><small>表型 · 病害 · 水分</small></button>
+      <button class="${diagnosisMode === "construction" ? "active" : ""}" data-diagnosis-view="construction" role="tab" aria-selected="${diagnosisMode === "construction"}"><span>02</span><b>农田建设质量诊断</b><small>工程 · 设施 · 整改</small></button>
+    </div>
+    ${diagnosisMode === "crop" ? cropHealthDiagnosis(data) : constructionQualityDiagnosis(data, constructionData[currentField])}`;
 }
 
 function prescriptionCells(field, device) {
@@ -164,6 +215,7 @@ function renderSidePanel() {
 
 function switchSection(section) {
   if (section === "operations" && currentSection !== "operations") currentDevice = recommendedDevice[currentField];
+  if (section === "diagnosis" && currentSection !== "diagnosis") diagnosisMode = "crop";
   currentSection = section;
   document.body.dataset.section = section;
   $$("[data-section]").forEach(button => {
@@ -189,8 +241,24 @@ function bindDynamicActions() {
     $("#doseValue").textContent = `${Number(event.target.value).toFixed(decimals)} ${event.target.dataset.unit}`;
   });
   $$('[data-device-choice]').forEach(button => button.addEventListener("click", () => { currentDevice = button.dataset.deviceChoice; renderSidePanel(); }));
+  $$('[data-diagnosis-view]').forEach(button => button.addEventListener("click", () => { diagnosisMode = button.dataset.diagnosisView; renderSidePanel(); }));
   $$(".segmented button").forEach(button => button.addEventListener("click", () => { $$(".segmented button").forEach(item => item.classList.remove("active")); button.classList.add("active"); }));
   $$("[data-action='diagnosis-dispatch'], [data-action='operation-dispatch']").forEach(button => button.addEventListener("click", () => openMission(currentSection === "operations" ? currentDevice : recommendedDevice[currentField])));
+  $("[data-action='quality-locate']")?.addEventListener("click", () => {
+    const zone = $(`.field-zone[data-field='${currentField}']`);
+    zone?.classList.add("quality-focus");
+    $("#toast b").textContent = "建设质量问题已定位";
+    $("#toast small").textContent = `${currentField} · ${constructionData[currentField].location}`;
+    $("#toast").classList.add("show");
+    setTimeout(() => { zone?.classList.remove("quality-focus"); $("#toast").classList.remove("show"); }, 3000);
+  });
+  $("[data-action='quality-workorder']")?.addEventListener("click", () => {
+    const quality = constructionData[currentField];
+    $("#toast b").textContent = "整改工单已生成";
+    $("#toast small").textContent = `QT-${currentField}-0927 · 已派发至${quality.owner}`;
+    $("#toast").classList.add("show");
+    setTimeout(() => $("#toast").classList.remove("show"), 3200);
+  });
   $$(".mini-dispatch").forEach(button => button.addEventListener("click", () => openMission(button.dataset.device)));
 }
 
@@ -235,7 +303,7 @@ function registerWebMCP() {
   if (!context?.registerTool) return;
   const signal = new AbortController().signal;
   const safeRegister = tool => Promise.resolve(context.registerTool(tool, { signal })).catch(() => {});
-  safeRegister({ name: "read_field_status", title: "读取地块状态", description: "读取指定试验地块的实时感知与诊断摘要。", inputSchema: { type: "object", properties: { fieldId: { type: "string", enum: Object.keys(fieldData) } }, required: ["fieldId"], additionalProperties: false }, annotations: { readOnlyHint: true, untrustedContentHint: false }, execute(input) { if (!fieldData[input?.fieldId]) throw new Error("地块编号无效"); return { fieldId: input.fieldId, ...fieldData[input.fieldId] }; } });
+  safeRegister({ name: "read_field_status", title: "读取地块状态", description: "读取指定试验地块的实时感知、作物健康与农田建设质量诊断摘要。", inputSchema: { type: "object", properties: { fieldId: { type: "string", enum: Object.keys(fieldData) } }, required: ["fieldId"], additionalProperties: false }, annotations: { readOnlyHint: true, untrustedContentHint: false }, execute(input) { if (!fieldData[input?.fieldId]) throw new Error("地块编号无效"); return { fieldId: input.fieldId, ...fieldData[input.fieldId], construction: constructionData[input.fieldId] }; } });
   safeRegister({ name: "select_field", title: "选择地块", description: "在地图上选择地块并打开它的当前业务面板。", inputSchema: { type: "object", properties: { fieldId: { type: "string", enum: Object.keys(fieldData) }, section: { type: "string", enum: Object.keys(sectionMeta) } }, required: ["fieldId"], additionalProperties: false }, annotations: { readOnlyHint: false, untrustedContentHint: false }, execute(input) { selectField(input.fieldId); if (input.section) switchSection(input.section); return { selectedField: currentField, section: currentSection }; } });
   safeRegister({ name: "publish_operation_task", title: "发布作业任务", description: "向联网无人装备发布指定地块的作业任务，并在地图显示规划路径。", inputSchema: { type: "object", properties: { field: { type: "string", enum: Object.keys(fieldData) }, device: { type: "string", enum: ["UAV-02", "UGV-01", "QD-01"] }, type: { type: "string", enum: ["变量施药", "变量追肥", "分区灌溉", "多光谱巡检", "表型巡检", "病害复核"] } }, required: ["field", "device", "type"], additionalProperties: false }, annotations: { readOnlyHint: false, untrustedContentHint: false }, execute(input) { if (!fieldData[input?.field]) throw new Error("地块编号无效"); return publishMission(input); } });
 }
