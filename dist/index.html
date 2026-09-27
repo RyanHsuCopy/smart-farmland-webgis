@@ -61,8 +61,8 @@
     <main class="main-shell">
       <header class="topbar">
         <div class="page-heading">
-          <div class="eyebrow"><span class="live-dot"></span>智慧农田数字孪生</div>
-          <h1>崖州湾国家实验室 · 杨凌试验基地</h1>
+          <div class="eyebrow"><span class="live-dot"></span>SMART FARM · WEBGIS</div>
+          <h1>智慧农田监测监管平台</h1>
         </div>
         <div class="top-status">
           <div class="weather-pill">
@@ -76,12 +76,9 @@
       </header>
 
       <section class="command-strip" aria-label="基地概况">
-        <div class="section-switcher" role="tablist" aria-label="业务版块">
-          <button class="stage-tab is-active" data-section="perception" role="tab" aria-selected="true"><span>01</span> 感知</button>
-          <i></i>
-          <button class="stage-tab" data-section="diagnosis" role="tab" aria-selected="false"><span>02</span> 诊断</button>
-          <i></i>
-          <button class="stage-tab" data-section="operations" role="tab" aria-selected="false"><span>03</span> 作业</button>
+        <div class="base-inline">
+          <span class="base-code">基地</span>
+          <div><small>运营主体</small><b>崖州湾国家实验室 · 杨凌试验基地</b></div>
         </div>
         <div class="kpi-list">
           <div class="kpi"><small>监测面积</small><b>560.44 <em>亩</em></b></div>
@@ -141,8 +138,8 @@
 
             <div class="layer-panel">
               <div class="layer-title"><span>图层控制</span><small>4 / 4 已显示</small></div>
-              <label><input type="checkbox" data-layer-toggle="sensor" checked/><span class="toggle"></span><b>环境传感</b><small>24</small></label>
-              <label><input type="checkbox" data-layer-toggle="pest" checked/><span class="toggle"></span><b>虫情监测</b><small>6</small></label>
+              <label><input type="checkbox" data-layer-toggle="sensor" checked/><span class="toggle"></span><b>多源遥感</b><small>3</small></label>
+              <label><input type="checkbox" data-layer-toggle="pest" checked/><span class="toggle"></span><b>地面物联</b><small>31</small></label>
               <label><input type="checkbox" data-layer-toggle="equipment" checked/><span class="toggle"></span><b>智能装备</b><small>8</small></label>
               <label><input type="checkbox" data-layer-toggle="field" checked/><span class="toggle"></span><b>地块边界</b><small>15</small></label>
             </div>
@@ -164,6 +161,12 @@
               <h2 id="sideTitle">地块实时感知</h2>
             </div>
             <button class="more-button" aria-label="更多选项">•••</button>
+          </div>
+          <div class="module-rail" role="tablist" aria-label="业务版块状态">
+            <button class="is-active" data-section="perception" role="tab" aria-selected="true"><span>01</span><b>感知</b><small>24 源在线</small></button>
+            <button data-section="diagnosis" role="tab" aria-selected="false"><span>02</span><b>诊断</b><small>3 项研判</small></button>
+            <button data-section="operations" role="tab" aria-selected="false"><span>03</span><b>作业</b><small>2 项执行</small></button>
+            <button data-section="equipment" role="tab" aria-selected="false"><span>04</span><b>装备</b><small>5 台可用</small></button>
           </div>
           <div id="sidePanelContent" class="side-panel-content"></div>
         </aside>
@@ -191,7 +194,7 @@
       <form id="missionForm">
         <div class="form-grid">
           <label><span>作业地块</span><select id="missionField"><option>T06 · 小麦试验田</option><option>T02 · 玉米试验田</option><option>T09 · 小麦试验田</option><option>T14 · 油菜试验田</option></select></label>
-          <label><span>任务类型</span><select id="missionType"><option>变量施药</option><option>精准灌溉</option><option>多光谱巡检</option><option>病害复核</option></select></label>
+          <label><span>任务类型</span><select id="missionType"><option>变量施药</option><option>变量追肥</option><option>分区灌溉</option><option>多光谱巡检</option><option>表型巡检</option><option>病害复核</option></select></label>
           <label><span>执行装备</span><select id="missionDevice"><option>UAV-02 · 植保无人机</option><option>UGV-01 · 无人农机车</option><option>QD-01 · 机器狗</option></select></label>
           <label><span>开始时间</span><input type="datetime-local" id="missionTime" value="2026-09-27T10:20" /></label>
         </div>

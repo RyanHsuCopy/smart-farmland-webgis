@@ -1,10 +1,18 @@
 const fieldData = {
-  T06: { crop: "小麦试验田", area: "35.13", score: 88, moisture: "28.6", temp: "22.8", humidity: "63", ec: "0.46", ndvi: "0.76", disease: 18, water: 32, phenotype: [82, 76, 91], advice: "长势均匀，局部轻度缺水。建议在今日 17:00 后对西南区域补灌 8–10 mm。" },
-  T03: { crop: "玉米试验田", area: "46.20", score: 93, moisture: "33.4", temp: "23.1", humidity: "61", ec: "0.51", ndvi: "0.82", disease: 12, water: 14, phenotype: [91, 86, 94], advice: "冠层活力良好，未见显著病害斑块。保持当前水肥策略，3 天后复测。" },
-  T02: { crop: "玉米试验田", area: "33.33", score: 71, moisture: "23.7", temp: "24.6", humidity: "56", ec: "0.43", ndvi: "0.64", disease: 47, water: 68, phenotype: [67, 61, 72], advice: "东侧发现疑似叶斑病与水分胁迫叠加区，建议派出 UAV-02 复核并生成变量施药处方。" },
-  T01: { crop: "小麦试验田", area: "50.10", score: 86, moisture: "30.8", temp: "23.5", humidity: "60", ec: "0.48", ndvi: "0.74", disease: 16, water: 26, phenotype: [84, 80, 88], advice: "总体长势稳定，西北角群体密度稍低，建议下次巡航提高该区域影像分辨率。" },
-  T09: { crop: "小麦试验田", area: "50.72", score: 81, moisture: "31.2", temp: "22.9", humidity: "64", ec: "0.57", ndvi: "0.69", disease: 21, water: 18, phenotype: [79, 73, 83], advice: "墒情适宜，土壤 EC 略高。建议减少下一轮追肥量 8%，并跟踪盐分变化。" },
-  T14: { crop: "油菜试验田", area: "39.53", score: 67, moisture: "21.9", temp: "24.2", humidity: "54", ec: "0.41", ndvi: "0.58", disease: 33, water: 76, phenotype: [61, 58, 70], advice: "根区含水率持续低于阈值，已触发缺水预警。建议 2 小时内启动分区灌溉。" }
+  T06: { crop: "小麦试验田", area: "35.13", score: 88, moisture: "28.6", temp: "22.8", humidity: "63", ec: "0.46", ndvi: "0.76", ndre: "0.61", disease: 18, water: 32, phenotype: { height: 82, lai: 4.2, coverage: 82, chlorophyll: 46.8, density: 42.6, uniformity: 91, yield: 482 }, advice: "长势均匀，局部轻度缺水。建议在今日 17:00 后对西南区域补灌 8–10 mm。" },
+  T03: { crop: "玉米试验田", area: "46.20", score: 93, moisture: "33.4", temp: "23.1", humidity: "61", ec: "0.51", ndvi: "0.82", ndre: "0.68", disease: 12, water: 14, phenotype: { height: 186, lai: 5.1, coverage: 91, chlorophyll: 52.4, density: 5.8, uniformity: 94, yield: 618 }, advice: "冠层活力良好，未见显著病害斑块。保持当前水肥策略，3 天后复测。" },
+  T02: { crop: "玉米试验田", area: "33.33", score: 71, moisture: "23.7", temp: "24.6", humidity: "56", ec: "0.43", ndvi: "0.64", ndre: "0.47", disease: 47, water: 68, phenotype: { height: 163, lai: 3.6, coverage: 67, chlorophyll: 39.6, density: 5.1, uniformity: 72, yield: 506 }, advice: "东侧发现疑似叶斑病与水分胁迫叠加区，建议派出 UAV-02 复核并生成变量施药处方。" },
+  T01: { crop: "小麦试验田", area: "50.10", score: 86, moisture: "30.8", temp: "23.5", humidity: "60", ec: "0.48", ndvi: "0.74", ndre: "0.58", disease: 16, water: 26, phenotype: { height: 79, lai: 4.0, coverage: 84, chlorophyll: 45.2, density: 41.3, uniformity: 88, yield: 469 }, advice: "总体长势稳定，西北角群体密度稍低，建议下次巡航提高该区域影像分辨率。" },
+  T09: { crop: "小麦试验田", area: "50.72", score: 81, moisture: "31.2", temp: "22.9", humidity: "64", ec: "0.57", ndvi: "0.69", ndre: "0.54", disease: 21, water: 18, phenotype: { height: 76, lai: 3.8, coverage: 79, chlorophyll: 43.1, density: 39.8, uniformity: 83, yield: 451 }, advice: "墒情适宜，土壤 EC 略高。建议减少下一轮追肥量 8%，并跟踪盐分变化。" },
+  T14: { crop: "油菜试验田", area: "39.53", score: 67, moisture: "21.9", temp: "24.2", humidity: "54", ec: "0.41", ndvi: "0.58", ndre: "0.41", disease: 33, water: 76, phenotype: { height: 68, lai: 3.1, coverage: 61, chlorophyll: 37.4, density: 28.5, uniformity: 70, yield: 238 }, advice: "根区含水率持续低于阈值，已触发缺水预警。建议 2 小时内启动分区灌溉。" }
+};
+
+const recommendedDevice = { T06: "UAV-02", T03: "UAV-02", T02: "UAV-02", T01: "QD-01", T09: "UGV-01", T14: "UGV-01" };
+
+const operationProfiles = {
+  "UAV-02": { type: "变量施药", unit: "L/亩", base: 0.9, min: 0.6, max: 1.4, step: 0.01, speed: "5.8 m/s", range: "4.8 km", resolution: "2 m", path: "M12 18H108V34H12V50H108V66H12V82H108" },
+  "UGV-01": { type: "变量追肥", unit: "kg/亩", base: 18, min: 12, max: 26, step: 0.5, speed: "5.2 km/h", range: "3.6 km", resolution: "1 m", path: "M12 15V84M34 15V84M56 15V84M78 15V84M100 15V84" },
+  "QD-01": { type: "表型巡检", unit: "m 间距", base: 8, min: 4, max: 14, step: 1, speed: "1.4 m/s", range: "2.1 km", resolution: "20 点", path: "M12 74L28 22L45 68L62 18L79 70L108 24" }
 };
 
 const sectionMeta = {
@@ -16,6 +24,7 @@ const sectionMeta = {
 
 let currentField = "T06";
 let currentSection = "perception";
+let currentDevice = recommendedDevice[currentField];
 let mapScale = 1;
 let translate = { x: 0, y: 0 };
 let dragging = false;
@@ -38,35 +47,49 @@ function metricCard(label, value, unit, trend, warn = false) {
   return `<div class="metric-card"><span>${label}<i style="background:${warn ? "var(--orange)" : "var(--green)"}"></i></span><b>${value} <small>${unit}</small></b><em class="${warn ? "down" : ""}">${trend}</em></div>`;
 }
 
+function sourceCard(code, label, value, detail, tone) {
+  return `<article class="source-card ${tone}"><div class="source-head"><span>${code}</span><div><b>${label}</b><small>已同步 · 2 min</small></div><i></i></div><strong>${value}</strong><p>${detail}</p></article>`;
+}
+
 function perceptionPanel(data) {
   return `
     <div class="field-summary"><div><h3>${currentField} · ${data.crop}</h3><p>面积 ${data.area} 亩 · 数据更新于 2 分钟前</p></div><div class="health-score" style="background:conic-gradient(var(--green) 0 ${data.score}%,#1b332b ${data.score}%)"><span>${data.score}</span></div></div>
+    <div class="section-label"><b>多源监测数据</b><small>四源时空配准完成</small></div>
+    <div class="source-status-grid">
+      ${sourceCard("MS", "多光谱", `NDVI ${data.ndvi}`, `NDRE ${data.ndre} · 5 波段`, "multispectral")}
+      ${sourceCard("LiDAR", "激光雷达", `${data.phenotype.height} cm`, `株高 P90 · LAI ${data.phenotype.lai}`, "lidar")}
+      ${sourceCard("RGB", "可见光影像", `${data.phenotype.coverage}%`, `冠层覆盖 · 2.4 cm GSD`, "rgb")}
+      ${sourceCard("IoT", "地面物联网", `${data.moisture}%`, `根区含水率 · 24 节点`, "iot-source")}
+    </div>
+    <div class="fusion-strip"><span>数据融合质量</span><div><i style="width:94%"></i></div><b>94%</b></div>
     <div class="metrics-grid">
       ${metricCard("根区含水率", data.moisture, "%", Number(data.moisture) < 25 ? "低于阈值 2.1%" : "较昨日 +1.4%", Number(data.moisture) < 25)}
       ${metricCard("冠层温度", data.temp, "°C", "处于适宜区间")}
       ${metricCard("空气湿度", data.humidity, "%RH", "6h 波动 ±4%")}
       ${metricCard("土壤 EC", data.ec, "mS/cm", Number(data.ec) > .55 ? "建议持续关注" : "盐分水平正常", Number(data.ec) > .55)}
     </div>
-    <div class="chart-card"><div class="card-title"><b>24h 墒情变化</b><small>目标区间 26–34%</small></div>
-      <svg class="spark-chart" viewBox="0 0 300 80" preserveAspectRatio="none" aria-label="24小时墒情变化曲线"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63edac" stop-opacity=".32"/><stop offset="1" stop-color="#63edac" stop-opacity="0"/></linearGradient></defs><path class="grid" d="M0 18H300M0 42H300M0 66H300"/><path class="area" d="M0 58C28 55 32 42 55 45S87 62 110 55s29-31 53-25 35 27 60 18 38-34 77-22V80H0Z"/><path class="line" d="M0 58C28 55 32 42 55 45S87 62 110 55s29-31 53-25 35 27 60 18 38-34 77-22"/><circle cx="300" cy="26" r="4"/></svg>
-    </div>
-    <div class="section-label"><b>感知设备</b><small>4 台在线</small></div>
+    <div class="section-label"><b>数据采集链路</b><small>6 类设备在线</small></div>
     <div class="sensor-list">
-      <div class="sensor-row"><b>墒情传感器 SM-06</b><span>${data.moisture}%</span><em>在线</em></div>
-      <div class="sensor-row"><b>微气象站 WX-02</b><span>${data.temp}°C</span><em>在线</em></div>
-      <div class="sensor-row"><b>虫情测报灯 PT-03</b><span>12 头</span><em class="${data.disease > 35 ? "warn" : ""}">${data.disease > 35 ? "关注" : "正常"}</em></div>
-      <div class="sensor-row"><b>多光谱影像 UAV-02</b><span>0.08 m</span><em>已同步</em></div>
+      <div class="sensor-row"><b>UAV-MS 多光谱载荷</b><span>0.08 m</span><em>已同步</em></div>
+      <div class="sensor-row"><b>UAV-LS 激光雷达</b><span>240 pts/m²</span><em>已同步</em></div>
+      <div class="sensor-row"><b>UAV-RGB 可见光相机</b><span>2.4 cm</span><em>已同步</em></div>
+      <div class="sensor-row"><b>土壤 / 气象 / 虫情节点</b><span>31 台</span><em class="${data.disease > 35 ? "warn" : ""}">${data.disease > 35 ? "1 项关注" : "在线"}</em></div>
     </div>`;
 }
 
 function diagnosisPanel(data) {
   return `
-    <div class="field-summary"><div><h3>${currentField} · ${data.crop}</h3><p>多光谱 + 气象 + 土壤融合诊断</p></div><div class="health-score" style="background:conic-gradient(${data.score < 75 ? "var(--orange)" : "var(--green)"} 0 ${data.score}%,#1b332b ${data.score}%)"><span>${data.score}</span></div></div>
-    <div class="diagnosis-overview"><div class="ndvi-ring"><div style="background:conic-gradient(var(--green-2) 0 ${Number(data.ndvi)*100}%,#20352e ${Number(data.ndvi)*100}%)"><span><b>${data.ndvi}</b><small>NDVI</small></span></div></div><div class="phenotype-list">
-      <div><span>群体覆盖度</span><b>${data.phenotype[0]}%</b><i style="--value:${data.phenotype[0]}%"></i></div>
-      <div><span>叶绿素相对值</span><b>${data.phenotype[1]}</b><i style="--value:${data.phenotype[1]}%"></i></div>
-      <div><span>长势均匀度</span><b>${data.phenotype[2]}%</b><i style="--value:${data.phenotype[2]}%"></i></div>
-    </div></div>
+    <div class="field-summary"><div><h3>${currentField} · ${data.crop}</h3><p>多光谱 + LiDAR + RGB + 环境融合诊断</p></div><div class="health-score" style="background:conic-gradient(${data.score < 75 ? "var(--orange)" : "var(--green)"} 0 ${data.score}%,#1b332b ${data.score}%)"><span>${data.score}</span></div></div>
+    <div class="section-label"><b>作物表型信息</b><small>表型模型 V4.2</small></div>
+    <div class="phenotype-dashboard">
+      <article><span>株高 P90<em>LiDAR</em></span><b>${data.phenotype.height}<small> cm</small></b><i style="--p:${Math.min(data.phenotype.height / 2, 96)}%"></i></article>
+      <article><span>叶面积指数<em>LiDAR+MS</em></span><b>${data.phenotype.lai}<small> LAI</small></b><i style="--p:${data.phenotype.lai * 17}%"></i></article>
+      <article><span>冠层覆盖度<em>RGB</em></span><b>${data.phenotype.coverage}<small>%</small></b><i style="--p:${data.phenotype.coverage}%"></i></article>
+      <article><span>叶绿素 SPAD<em>多光谱</em></span><b>${data.phenotype.chlorophyll}<small></small></b><i style="--p:${Math.min(data.phenotype.chlorophyll * 1.7, 96)}%"></i></article>
+      <article><span>群体密度<em>RGB</em></span><b>${data.phenotype.density}<small> 株/㎡</small></b><i style="--p:${Math.min(data.phenotype.density * 2, 96)}%"></i></article>
+      <article><span>预测产量<em>融合</em></span><b>${data.phenotype.yield}<small> kg/亩</small></b><i style="--p:${Math.min(data.phenotype.yield / 6.5, 96)}%"></i></article>
+    </div>
+    <div class="phenotype-summary"><span><i></i>长势均匀度</span><b>${data.phenotype.uniformity}%</b><small>较上期 ${data.score > 80 ? "+2.8%" : "-3.4%"}</small></div>
     <div class="section-label"><b>风险识别</b><small>模型置信度 92.4%</small></div>
     <div class="risk-list">
       <div class="diagnosis-card"><div class="risk-head"><b>叶斑病风险</b><span class="${data.disease < 25 ? "low" : ""}">${data.disease < 25 ? "低" : data.disease < 45 ? "中" : "偏高"} · ${data.disease}%</span></div><div class="risk-bar"><i style="--risk:${data.disease}%"></i></div><p>依据叶色异常斑块、近 72h 湿度与虫情数据综合判断。</p></div>
@@ -76,20 +99,43 @@ function diagnosisPanel(data) {
     <button class="dispatch-button" data-action="diagnosis-dispatch">基于诊断生成作业方案 →</button>`;
 }
 
+function prescriptionCells(field, device) {
+  const seed = field.charCodeAt(1) + device.charCodeAt(0);
+  return Array.from({ length: 84 }, (_, index) => {
+    const level = ((index * 7 + seed + Math.floor(index / 12) * 3) % 5) + 1;
+    return `<i class="dose-${level}" title="网格 ${index + 1} · 等级 ${level}"></i>`;
+  }).join("");
+}
+
+function deviceIcon(type) {
+  if (type === "UAV") return `<svg viewBox="0 0 48 32" aria-hidden="true"><path d="M18 12h12l4 5-4 5H18l-4-5 4-5Z"/><path d="M18 15 8 8M30 15l10-7M18 20 8 5M30 20l10 5"/><circle cx="7" cy="7" r="5"/><circle cx="41" cy="7" r="5"/><circle cx="7" cy="26" r="5"/><circle cx="41" cy="26" r="5"/></svg>`;
+  if (type === "UGV") return `<svg viewBox="0 0 48 32" aria-hidden="true"><path d="M7 20h31l5 5H5l2-5Z"/><path d="M13 20V10h19l6 10M26 10V5h5"/><circle cx="13" cy="26" r="4"/><circle cx="35" cy="26" r="4"/><path d="M31 5h5"/></svg>`;
+  if (type === "QD") return `<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="12" y="9" width="23" height="13" rx="4"/><path d="m14 20-5 8M21 21l-2 8M30 21l2 8M35 19l6 7M35 12l6-3v8h-6"/><circle cx="39" cy="12" r="1"/></svg>`;
+  return `<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="12" y="7" width="24" height="20" rx="4"/><path d="M24 7V2M18 12h12M18 17h12M18 22h7M8 7a6 6 0 0 1 6-6M40 7a6 6 0 0 0-6-6"/><circle cx="31" cy="22" r="2"/></svg>`;
+}
+
 function operationsPanel(data) {
-  const dose = data.disease > 35 ? 1.18 : .9;
+  const profile = operationProfiles[currentDevice];
+  const adjustedBase = currentDevice === "UAV-02" ? (data.disease > 35 ? 1.18 : profile.base) : currentDevice === "UGV-01" ? (Number(data.ec) > .55 ? 15.5 : profile.base) : profile.base;
   return `
-    <div class="field-summary"><div><h3>${currentField} · 变量作业处方</h3><p>依据当前诊断结果自动生成 · V3</p></div><div class="health-score" style="background:conic-gradient(var(--cyan) 0 94%,#1b332b 94%)"><span>94</span></div></div>
-    <div class="section-label"><b>空间处方图</b><small>分辨率 5 m</small></div>
-    <div class="prescription-map"><svg viewBox="0 0 300 124" preserveAspectRatio="none"><path d="M18 100C50 76 55 29 112 40s43 56 88 39 38-55 82-61"/><circle class="start" cx="18" cy="100" r="5"/><circle class="end" cx="282" cy="18" r="5"/></svg></div>
-    <div class="dosage-scale"><span>0.6 L/亩</span><span>推荐施药量</span><span>1.4 L/亩</span></div>
-    <div class="operation-card">
-      <div class="card-title"><b>作业策略</b><small>AI 推荐</small></div>
-      <div class="setting-row"><label><span>基准施药量</span><b id="doseValue">${dose.toFixed(2)} L/亩</b></label><input id="doseRange" type="range" min="60" max="140" value="${Math.round(dose*100)}" aria-label="调整基准施药量" /></div>
-      <div class="setting-row"><label><span>路径规划</span><b>预计 4.8 km</b></label><div class="segmented"><button>最短路径</button><button class="active">均匀覆盖</button><button>避障优先</button></div></div>
-      <div class="setting-row"><label><span>推荐装备</span><b>UAV-02 · 电量 86%</b></label></div>
+    <div class="field-summary"><div><h3>${currentField} · ${profile.type}</h3><p>${data.crop} · ${data.area} 亩 · 处方版本 P-${currentField}-04</p></div><div class="health-score" style="background:conic-gradient(var(--cyan) 0 96%,#1b332b 96%)"><span>96</span></div></div>
+    <div class="section-label"><b>选择执行装备</b><small>按地块适配</small></div>
+    <div class="device-chooser">
+      ${["UAV-02","UGV-01","QD-01"].map(id => { const type = id.split("-")[0]; return `<button class="device-choice ${currentDevice === id ? "active" : ""}" data-device-choice="${id}"><span>${deviceIcon(type)}</span><b>${id}</b><small>${operationProfiles[id].type}${recommendedDevice[currentField] === id ? " · 推荐" : ""}</small></button>`; }).join("")}
     </div>
-    <button class="dispatch-button" data-action="operation-dispatch">生成处方并联网下发 →</button>`;
+    <div class="section-label"><b>${currentField} 精细空间处方</b><small>${profile.resolution} 网格</small></div>
+    <div class="precision-prescription ${currentDevice.toLowerCase().replace("-","")}">
+      <div class="prescription-grid">${prescriptionCells(currentField,currentDevice)}</div>
+      <svg class="operation-route" viewBox="0 0 120 96" preserveAspectRatio="none"><path d="${profile.path}"/><circle cx="12" cy="${currentDevice === "UAV-02" ? 18 : currentDevice === "UGV-01" ? 15 : 74}" r="3"/><circle class="route-destination" cx="${currentDevice === "UGV-01" ? 100 : 108}" cy="${currentDevice === "UAV-02" ? 82 : currentDevice === "UGV-01" ? 84 : 24}" r="3"/></svg>
+      <div class="prescription-badge"><b>${currentDevice}</b><span>${profile.type}</span></div>
+    </div>
+    <div class="dose-legend"><span><i class="dose-1"></i>低</span><span><i class="dose-2"></i></span><span><i class="dose-3"></i>标准</span><span><i class="dose-4"></i></span><span><i class="dose-5"></i>高</span></div>
+    <div class="operation-card">
+      <div class="card-title"><b>装备作业参数</b><small>AI 推荐 · 可调整</small></div>
+      <div class="setting-row"><label><span>${currentDevice === "UAV-02" ? "基准施药量" : currentDevice === "UGV-01" ? "目标施肥量" : "采样间距"}</span><b id="doseValue">${adjustedBase.toFixed(currentDevice === "UAV-02" ? 2 : 1)} ${profile.unit}</b></label><input id="doseRange" type="range" min="${profile.min}" max="${profile.max}" step="${profile.step}" value="${adjustedBase}" aria-label="调整作业参数" data-unit="${profile.unit}" /></div>
+      <div class="operation-facts"><span>规划里程<b>${profile.range}</b></span><span>作业速度<b>${profile.speed}</b></span><span>预计完成<b>${currentDevice === "QD-01" ? "46 min" : "32 min"}</b></span></div>
+    </div>
+    <button class="dispatch-button" data-action="operation-dispatch">将 ${currentField} 处方下发至 ${currentDevice} →</button>`;
 }
 
 function equipmentPanel() {
@@ -101,7 +147,7 @@ function equipmentPanel() {
   ];
   return `
     <div class="fleet-summary"><div><b>8</b><small>装备总数</small></div><div><b>5</b><small>在线可用</small></div><div><b>2</b><small>任务执行</small></div></div>
-    <div class="equipment-list">${cards.map((d, i) => `<article class="equipment-card"><div class="equipment-main"><span class="device-icon ${d[7]}">${d[0]}</span><div><h4>${d[1]}</h4><p>${d[2]}</p></div><span class="device-status ${i===1||i===2 ? "busy" : ""}">${d[3]}</span></div><div class="equipment-meta"><span>${d[0]==="IOT"?"供电":"电量"}<b>${d[4]}</b></span><span>${d[0]==="IOT"?"时延":"距任务点"}<b>${d[5]}</b></span><span>当前位置<b>${d[6]}</b></span>${d[0]!=="IOT" ? `<button class="mini-dispatch" data-device="${d[1].split(" ")[0]}">向该装备发布任务</button>` : ""}</div></article>`).join("")}</div>`;
+    <div class="equipment-list">${cards.map((d, i) => `<article class="equipment-card"><div class="equipment-main"><span class="device-icon ${d[7]}">${deviceIcon(d[0])}</span><div><h4>${d[1]}</h4><p>${d[2]}</p></div><span class="device-status ${i===1||i===2 ? "busy" : ""}">${d[3]}</span></div><div class="equipment-meta"><span>${d[0]==="IOT"?"供电":"电量"}<b>${d[4]}</b></span><span>${d[0]==="IOT"?"时延":"距任务点"}<b>${d[5]}</b></span><span>当前位置<b>${d[6]}</b></span>${d[0]!=="IOT" ? `<button class="mini-dispatch" data-device="${d[1].split(" ")[0]}">向该装备发布任务</button>` : ""}</div></article>`).join("")}</div>`;
 }
 
 function renderSidePanel() {
@@ -117,13 +163,14 @@ function renderSidePanel() {
 }
 
 function switchSection(section) {
+  if (section === "operations" && currentSection !== "operations") currentDevice = recommendedDevice[currentField];
   currentSection = section;
   document.body.dataset.section = section;
   $$("[data-section]").forEach(button => {
     const active = button.dataset.section === section;
     button.classList.toggle("is-active", active);
     if (button.matches(".nav-item")) button.setAttribute("aria-pressed", active);
-    if (button.matches(".stage-tab")) button.setAttribute("aria-selected", active);
+    if (button.matches(".stage-tab, .module-rail button")) button.setAttribute("aria-selected", active);
   });
   renderSidePanel();
 }
@@ -131,14 +178,19 @@ function switchSection(section) {
 function selectField(field) {
   if (!fieldData[field]) throw new Error(`未知地块：${field}`);
   currentField = field;
+  if (currentSection === "operations") currentDevice = recommendedDevice[field];
   $$(".field-zone").forEach(zone => zone.classList.toggle("active", zone.dataset.field === field));
   renderSidePanel();
 }
 
 function bindDynamicActions() {
-  $("#doseRange")?.addEventListener("input", event => { $("#doseValue").textContent = `${(event.target.value / 100).toFixed(2)} L/亩`; });
+  $("#doseRange")?.addEventListener("input", event => {
+    const decimals = currentDevice === "UAV-02" ? 2 : 1;
+    $("#doseValue").textContent = `${Number(event.target.value).toFixed(decimals)} ${event.target.dataset.unit}`;
+  });
+  $$('[data-device-choice]').forEach(button => button.addEventListener("click", () => { currentDevice = button.dataset.deviceChoice; renderSidePanel(); }));
   $$(".segmented button").forEach(button => button.addEventListener("click", () => { $$(".segmented button").forEach(item => item.classList.remove("active")); button.classList.add("active"); }));
-  $$("[data-action='diagnosis-dispatch'], [data-action='operation-dispatch']").forEach(button => button.addEventListener("click", openMission));
+  $$("[data-action='diagnosis-dispatch'], [data-action='operation-dispatch']").forEach(button => button.addEventListener("click", () => openMission(currentSection === "operations" ? currentDevice : recommendedDevice[currentField])));
   $$(".mini-dispatch").forEach(button => button.addEventListener("click", () => openMission(button.dataset.device)));
 }
 
@@ -152,6 +204,7 @@ function openMission(device) {
   if (typeof device === "string") {
     const option = [...$("#missionDevice").options].find(item => item.text.startsWith(device));
     if (option) $("#missionDevice").value = option.value;
+    if (operationProfiles[device]) $("#missionType").value = operationProfiles[device].type;
   }
   setTimeout(() => $("#missionField").focus(), 60);
 }
@@ -184,7 +237,7 @@ function registerWebMCP() {
   const safeRegister = tool => Promise.resolve(context.registerTool(tool, { signal })).catch(() => {});
   safeRegister({ name: "read_field_status", title: "读取地块状态", description: "读取指定试验地块的实时感知与诊断摘要。", inputSchema: { type: "object", properties: { fieldId: { type: "string", enum: Object.keys(fieldData) } }, required: ["fieldId"], additionalProperties: false }, annotations: { readOnlyHint: true, untrustedContentHint: false }, execute(input) { if (!fieldData[input?.fieldId]) throw new Error("地块编号无效"); return { fieldId: input.fieldId, ...fieldData[input.fieldId] }; } });
   safeRegister({ name: "select_field", title: "选择地块", description: "在地图上选择地块并打开它的当前业务面板。", inputSchema: { type: "object", properties: { fieldId: { type: "string", enum: Object.keys(fieldData) }, section: { type: "string", enum: Object.keys(sectionMeta) } }, required: ["fieldId"], additionalProperties: false }, annotations: { readOnlyHint: false, untrustedContentHint: false }, execute(input) { selectField(input.fieldId); if (input.section) switchSection(input.section); return { selectedField: currentField, section: currentSection }; } });
-  safeRegister({ name: "publish_operation_task", title: "发布作业任务", description: "向联网无人装备发布指定地块的作业任务，并在地图显示规划路径。", inputSchema: { type: "object", properties: { field: { type: "string", enum: Object.keys(fieldData) }, device: { type: "string", enum: ["UAV-02", "UGV-01", "QD-01"] }, type: { type: "string", enum: ["变量施药", "精准灌溉", "多光谱巡检", "病害复核"] } }, required: ["field", "device", "type"], additionalProperties: false }, annotations: { readOnlyHint: false, untrustedContentHint: false }, execute(input) { if (!fieldData[input?.field]) throw new Error("地块编号无效"); return publishMission(input); } });
+  safeRegister({ name: "publish_operation_task", title: "发布作业任务", description: "向联网无人装备发布指定地块的作业任务，并在地图显示规划路径。", inputSchema: { type: "object", properties: { field: { type: "string", enum: Object.keys(fieldData) }, device: { type: "string", enum: ["UAV-02", "UGV-01", "QD-01"] }, type: { type: "string", enum: ["变量施药", "变量追肥", "分区灌溉", "多光谱巡检", "表型巡检", "病害复核"] } }, required: ["field", "device", "type"], additionalProperties: false }, annotations: { readOnlyHint: false, untrustedContentHint: false }, execute(input) { if (!fieldData[input?.field]) throw new Error("地块编号无效"); return publishMission(input); } });
 }
 
 $$('[data-section]').forEach(button => button.addEventListener("click", () => switchSection(button.dataset.section)));
