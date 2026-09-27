@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071612" />
+  <meta name="description" content="智慧农田感知、诊断、作业与智能装备一体化监测监管平台" />
+  <title>智慧农田监测监管 WebGIS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23091612'/%3E%3Cpath d='M12 43c14-3 24-13 31-31 7 15 3 33-13 39-7 3-13 0-18-8Z' fill='%235ee6a8'/%3E%3Cpath d='M18 46c8-11 16-18 25-25' stroke='%23091612' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='48' cy='17' r='4' fill='%23c8ff6a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-section="perception">
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#" aria-label="智慧农田首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><path d="M8 30c10-2 17-9 22-22 5 11 2 24-9 28-5 2-10 0-13-6Z"/><path class="brand-vein" d="M12 33c6-8 12-13 18-18"/></svg>
+        </span>
+        <span class="brand-copy"><b>智农云图</b><small>AGRI·GIS</small></span>
+      </a>
+
+      <nav class="nav-list">
+        <button class="nav-item is-active" data-section="perception" aria-pressed="true">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 15.5a9 9 0 0 1 16 0M7.5 17.5a5 5 0 0 1 9 0M12 20h.01M12 4v3M4.9 7.1l2.2 2.2M19.1 7.1l-2.2 2.2"/></svg>
+          </span>
+          <span><b>感知</b><small>多源监测</small></span>
+        </button>
+        <button class="nav-item" data-section="diagnosis" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19V8m0 11h16M8 15l3-4 3 2 5-7M17 6h2v2"/></svg>
+          </span>
+          <span><b>诊断</b><small>农情研判</small></span>
+        </button>
+        <button class="nav-item" data-section="operations" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 18c3-6 5-8 8-8s4 3 8-4M6 5l3 1-1 3M16 16l4 2-3 3"/></svg>
+          </span>
+          <span><b>作业</b><small>处方执行</small></span>
+        </button>
+        <button class="nav-item" data-section="equipment" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M8 8V5h8v3M7 17v2M17 17v2M9 12h6M5.5 12h.01M18.5 12h.01"/></svg>
+          </span>
+          <span><b>装备</b><small>协同调度</small></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="icon-button" aria-label="打开通知">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M9.5 20h5"/></svg>
+          <span class="alert-dot"></span>
+        </button>
+        <button class="avatar" aria-label="用户中心">管</button>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="page-heading">
+          <div class="eyebrow"><span class="live-dot"></span>智慧农田数字孪生</div>
+          <h1>崖州湾国家实验室 · 杨凌试验基地</h1>
+        </div>
+        <div class="top-status">
+          <div class="weather-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17a4 4 0 1 1 1-7.9A5 5 0 0 1 18 11a3 3 0 0 1-1 6H7Z"/><path d="M8 20l-1 2M13 20l-1 2M18 20l-1 2"/></svg>
+            <span><b>23°C</b><small>东北风 2级 · 适宜作业</small></span>
+          </div>
+          <div class="status-separator"></div>
+          <div class="clock-block"><b id="clock">09:42:18</b><small id="dateLabel">2026年9月27日</small></div>
+          <button class="outline-button" id="globalDispatch"><span>＋</span> 发布任务</button>
+        </div>
+      </header>
+
+      <section class="command-strip" aria-label="基地概况">
+        <div class="section-switcher" role="tablist" aria-label="业务版块">
+          <button class="stage-tab is-active" data-section="perception" role="tab" aria-selected="true"><span>01</span> 感知</button>
+          <i></i>
+          <button class="stage-tab" data-section="diagnosis" role="tab" aria-selected="false"><span>02</span> 诊断</button>
+          <i></i>
+          <button class="stage-tab" data-section="operations" role="tab" aria-selected="false"><span>03</span> 作业</button>
+        </div>
+        <div class="kpi-list">
+          <div class="kpi"><small>监测面积</small><b>560.44 <em>亩</em></b></div>
+          <div class="kpi"><small>在线节点</small><b>47 <em>/ 49</em></b></div>
+          <div class="kpi"><small>今日预警</small><b class="warn-text">3 <em>项</em></b></div>
+          <div class="kpi"><small>执行任务</small><b>2 <em>个</em></b></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <article class="map-card panel">
+          <div class="panel-header map-header">
+            <div>
+              <p class="panel-kicker">FARM OVERVIEW</p>
+              <h2><span id="sectionTitle">多源感知总览</span> <small>· 实时</small></h2>
+            </div>
+            <div class="map-filters">
+              <button class="chip is-active" data-filter="all">全部地块</button>
+              <button class="chip" data-filter="alert"><span class="mini-dot orange"></span>异常地块</button>
+              <label class="date-control"><span>监测时相</span><select aria-label="选择监测时相"><option>2026-09-27</option><option>2026-09-20</option><option>2026-09-13</option></select></label>
+            </div>
+          </div>
+
+          <div class="map-viewport" id="mapViewport" aria-label="杨凌国家农高区粮油作物试验基地地图">
+            <div class="map-scene" id="mapScene">
+              <div class="map-source-label"><span>天地图 · 卫星影像</span> · 平面布置图范围配准</div>
+              <svg class="route-layer" id="routeLayer" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
+                <defs><filter id="routeGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                <path class="route-line route-shadow" d="M212 290 C300 260 330 250 392 276 S500 338 568 280 S670 238 756 272 S836 334 890 300"/>
+                <path class="route-line route-main" d="M212 290 C300 260 330 250 392 276 S500 338 568 280 S670 238 756 272 S836 334 890 300"/>
+                <circle class="route-start" cx="212" cy="290" r="8"/><circle class="route-end" cx="890" cy="300" r="8"/>
+              </svg>
+
+              <button class="field-zone active" data-field="T06" style="--x:49%;--y:27%;--w:13%;--h:14%" aria-label="选择 T06 地块"><span>T06</span></button>
+              <button class="field-zone" data-field="T03" style="--x:63%;--y:17%;--w:12%;--h:14%" aria-label="选择 T03 地块"><span>T03</span></button>
+              <button class="field-zone has-alert" data-field="T02" style="--x:80%;--y:16%;--w:14%;--h:14%" aria-label="选择 T02 地块，存在预警"><span>T02</span></button>
+              <button class="field-zone" data-field="T01" style="--x:79%;--y:29%;--w:16%;--h:13%" aria-label="选择 T01 地块"><span>T01</span></button>
+              <button class="field-zone" data-field="T09" style="--x:29%;--y:20%;--w:14%;--h:16%" aria-label="选择 T09 地块"><span>T09</span></button>
+              <button class="field-zone has-alert" data-field="T14" style="--x:55%;--y:65%;--w:21%;--h:16%" aria-label="选择 T14 地块，存在预警"><span>T14</span></button>
+
+              <button class="map-marker sensor moisture" data-layer="sensor" style="--x:54%;--y:43%" aria-label="T06 土壤墒情传感器"><span class="pulse"></span><b>墒</b><small>28.6%</small></button>
+              <button class="map-marker sensor weather" data-layer="sensor" style="--x:66%;--y:25%" aria-label="T03 微气象站"><span class="pulse"></span><b>气</b><small>23.1°C</small></button>
+              <button class="map-marker sensor pest" data-layer="pest" style="--x:82%;--y:31%" aria-label="T02 虫情测报灯"><span class="pulse"></span><b>虫</b><small>低风险</small></button>
+              <button class="map-marker sensor moisture" data-layer="sensor" style="--x:33%;--y:37%" aria-label="T09 土壤墒情传感器"><span class="pulse"></span><b>墒</b><small>31.2%</small></button>
+              <button class="map-marker equipment drone" data-layer="equipment" style="--x:58%;--y:32%" aria-label="无人机 UAV-02"><b>UAV</b><small>待命</small></button>
+              <button class="map-marker equipment rover" data-layer="equipment" style="--x:45%;--y:53%" aria-label="无人车 UGV-01"><b>UGV</b><small>作业中</small></button>
+              <button class="map-marker equipment dog" data-layer="equipment" style="--x:72%;--y:49%" aria-label="机器狗 QD-01"><b>QD</b><small>巡检</small></button>
+            </div>
+
+            <div class="map-tools" aria-label="地图工具">
+              <button id="zoomIn" aria-label="放大地图">＋</button>
+              <button id="zoomOut" aria-label="缩小地图">－</button>
+              <button id="resetMap" aria-label="复位地图">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16M12 4l-2 2M12 4l2 2M12 20l-2-2M12 20l2-2M4 12l2-2M4 12l2 2M20 12l-2-2M20 12l-2 2"/></svg>
+              </button>
+            </div>
+
+            <div class="layer-panel">
+              <div class="layer-title"><span>图层控制</span><small>4 / 4 已显示</small></div>
+              <label><input type="checkbox" data-layer-toggle="sensor" checked/><span class="toggle"></span><b>环境传感</b><small>24</small></label>
+              <label><input type="checkbox" data-layer-toggle="pest" checked/><span class="toggle"></span><b>虫情监测</b><small>6</small></label>
+              <label><input type="checkbox" data-layer-toggle="equipment" checked/><span class="toggle"></span><b>智能装备</b><small>8</small></label>
+              <label><input type="checkbox" data-layer-toggle="field" checked/><span class="toggle"></span><b>地块边界</b><small>15</small></label>
+            </div>
+
+            <div class="map-legend">
+              <span><i class="good"></i>正常</span><span><i class="watch"></i>关注</span><span><i class="danger"></i>预警</span>
+            </div>
+
+            <div class="map-footer">
+              <span>CGCS2000</span><span>108.0138°E, 34.2715°N</span><span class="scale-line"><i></i>100 m</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="insight-panel panel" aria-live="polite">
+          <div class="panel-header insight-header">
+            <div>
+              <p class="panel-kicker" id="sideKicker">FIELD · T06</p>
+              <h2 id="sideTitle">地块实时感知</h2>
+            </div>
+            <button class="more-button" aria-label="更多选项">•••</button>
+          </div>
+          <div id="sidePanelContent" class="side-panel-content"></div>
+        </aside>
+      </section>
+
+      <section class="activity-bar" aria-label="任务运行状态">
+        <div class="activity-title"><span class="live-dot"></span><div><b>运行态势</b><small>自动刷新 · 30s</small></div></div>
+        <div class="activity-feed" id="activityFeed">
+          <article><span class="task-icon uav">UAV</span><div><b>UAV-02 多光谱巡航</b><small>T03 → T06 · 预计 10:18 完成</small></div><em class="status-tag running">执行中 68%</em></article>
+          <article><span class="task-icon iot">IOT</span><div><b>T14 墒情阈值预警</b><small>根区含水率低于 24%</small></div><em class="status-tag warning">待处置</em></article>
+          <article><span class="task-icon ugv">UGV</span><div><b>UGV-01 精准施肥</b><small>T09 · 已作业 18.6 亩</small></div><em class="status-tag running">执行中 42%</em></article>
+        </div>
+        <button class="queue-button" id="openQueue">全部任务 <span>12</span></button>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="missionModal" aria-hidden="true">
+    <section class="mission-modal" role="dialog" aria-modal="true" aria-labelledby="missionTitle">
+      <div class="modal-header">
+        <div><p class="panel-kicker">MISSION DISPATCH</p><h2 id="missionTitle">发布智能作业任务</h2></div>
+        <button class="close-button" id="closeModal" aria-label="关闭">×</button>
+      </div>
+      <div class="stepper" aria-label="任务发布步骤"><span class="active">1</span><i></i><span>2</span><i></i><span>3</span><small>配置任务</small><small>规划校核</small><small>联网下发</small></div>
+      <form id="missionForm">
+        <div class="form-grid">
+          <label><span>作业地块</span><select id="missionField"><option>T06 · 小麦试验田</option><option>T02 · 玉米试验田</option><option>T09 · 小麦试验田</option><option>T14 · 油菜试验田</option></select></label>
+          <label><span>任务类型</span><select id="missionType"><option>变量施药</option><option>精准灌溉</option><option>多光谱巡检</option><option>病害复核</option></select></label>
+          <label><span>执行装备</span><select id="missionDevice"><option>UAV-02 · 植保无人机</option><option>UGV-01 · 无人农机车</option><option>QD-01 · 机器狗</option></select></label>
+          <label><span>开始时间</span><input type="datetime-local" id="missionTime" value="2026-09-27T10:20" /></label>
+        </div>
+        <div class="plan-summary">
+          <div class="mini-prescription" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 120 86"><path d="M10 72C24 54 25 25 50 28s20 30 37 25 14-29 25-36"/></svg></div>
+          <div><b>系统已生成最优路径</b><p>预计航程 4.8 km，作业 35.13 亩，药液用量 31.6 L，较常规作业节省 18.4%。</p><span><i></i>空域、气象与电量校核通过</span></div>
+        </div>
+        <div class="modal-actions"><button type="button" class="ghost-button" id="cancelModal">取消</button><button type="submit" class="primary-button">确认并联网下发 <span>→</span></button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><div><b>任务已发布</b><small>指令已发送至 UAV-02</small></div></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
