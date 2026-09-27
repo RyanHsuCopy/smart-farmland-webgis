@@ -223,7 +223,7 @@ function publishMission(details = {}) {
   $("#toast small").textContent = `指令已发送至 ${device} · ${field}`;
   $("#toast").classList.add("show");
   const feed = $("#activityFeed");
-  feed.insertAdjacentHTML("afterbegin", `<article><span class="task-icon uav">NEW</span><div><b>${device} ${type}</b><small>${field} · 指令已接收，等待起航</small></div><em class="status-tag running">已下发</em></article>`);
+  feed.insertAdjacentHTML("afterbegin", `<article><span class="task-icon uav">NEW</span><div><b>${device} ${type}</b><small>${field} · 指令已接收，等待起航</small></div><em class="status-tag running">已下发</em><div class="task-meta"><span>进度<b>6%</b></span><span>校核<b>通过</b></span><span>队列<b>#1</b></span></div><div class="task-progress"><i style="--task-progress:6%"></i></div></article>`);
   while (feed.children.length > 3) feed.lastElementChild.remove();
   closeMission();
   setTimeout(() => $("#toast").classList.remove("show"), 3200);

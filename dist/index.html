@@ -65,6 +65,9 @@
             <div class="eyebrow"><span class="live-dot"></span>SMART FARM · WEBGIS</div>
             <h1>智慧农田监测监管平台</h1>
           </div>
+          <button class="outline-button" id="globalDispatch"><span>＋</span> 发布任务</button>
+        </div>
+        <div class="top-actions">
           <div class="top-status">
             <div class="weather-pill">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17a4 4 0 1 1 1-7.9A5 5 0 0 1 18 11a3 3 0 0 1-1 6H7Z"/><path d="M8 20l-1 2M13 20l-1 2M18 20l-1 2"/></svg>
@@ -73,12 +76,9 @@
             <div class="status-separator"></div>
             <div class="clock-block"><b id="clock">09:42:18</b><small id="dateLabel">2026年9月27日</small></div>
           </div>
-        </div>
-        <div class="top-actions">
           <div class="visit-counter" title="平台累计访问量"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg><span><small>访问量</small><b>12,486</b></span></div>
           <button class="top-action-button" id="loginButton" aria-label="用户登录"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4 3-6 7-6s6.4 2 7 6"/></svg><span>用户登录</span></button>
           <button class="top-action-button" id="fullscreenButton" aria-label="进入全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>全屏</span></button>
-          <button class="outline-button" id="globalDispatch"><span>＋</span> 发布任务</button>
         </div>
       </header>
 
@@ -179,13 +179,19 @@
           <div id="sidePanelContent" class="side-panel-content"></div>
         </aside>
         <section class="activity-bar" aria-label="任务运行状态">
-          <div class="activity-title"><span class="live-dot"></span><div><b>运行态势</b><small>自动刷新 · 30s</small></div></div>
-          <div class="activity-feed" id="activityFeed">
-            <article><span class="task-icon uav">UAV</span><div><b>UAV-02 多光谱巡航</b><small>T03 → T06 · 预计 10:18 完成</small></div><em class="status-tag running">执行中 68%</em></article>
-            <article><span class="task-icon iot">IOT</span><div><b>T14 墒情阈值预警</b><small>根区含水率低于 24%</small></div><em class="status-tag warning">待处置</em></article>
-            <article><span class="task-icon ugv">UGV</span><div><b>UGV-01 精准施肥</b><small>T09 · 已作业 18.6 亩</small></div><em class="status-tag running">执行中 42%</em></article>
+          <div class="activity-title"><span class="live-dot"></span><div><b>运行态势</b><small>自动刷新 · 30s</small></div><em>总体平稳</em></div>
+          <div class="activity-overview" aria-label="运行态势摘要">
+            <span><small>执行中</small><b>2</b></span>
+            <span><small>待命装备</small><b>3</b></span>
+            <span><small>今日告警</small><b class="warn-text">3</b></span>
+            <span><small>回传时延</small><b>32<em>ms</em></b></span>
           </div>
-          <button class="queue-button" id="openQueue">全部任务 <span>12</span></button>
+          <div class="activity-feed" id="activityFeed">
+            <article><span class="task-icon uav">UAV</span><div><b>UAV-02 多光谱巡航</b><small>T03 → T06 · 预计 10:18 完成</small></div><em class="status-tag running">执行中</em><div class="task-meta"><span>进度<b>68%</b></span><span>电量<b>86%</b></span><span>航程<b>4.8 km</b></span></div><div class="task-progress"><i style="--task-progress:68%"></i></div></article>
+            <article><span class="task-icon iot">IOT</span><div><b>T14 墒情阈值预警</b><small>根区含水率 21.9% · 持续 26 min</small></div><em class="status-tag warning">待处置</em><div class="task-meta"><span>阈值<b>24%</b></span><span>当前<b>21.9%</b></span><span>节点<b>S-14</b></span></div><div class="task-progress warning"><i style="--task-progress:76%"></i></div></article>
+            <article><span class="task-icon ugv">UGV</span><div><b>UGV-01 精准施肥</b><small>T09 · 预计 10:32 完成</small></div><em class="status-tag running">执行中</em><div class="task-meta"><span>进度<b>42%</b></span><span>已作业<b>18.6亩</b></span><span>剩余<b>25 min</b></span></div><div class="task-progress"><i style="--task-progress:42%"></i></div></article>
+          </div>
+          <button class="queue-button" id="openQueue"><span class="queue-label">查看全部任务</span><b>12</b><i>→</i></button>
         </section>
       </section>
     </main>
