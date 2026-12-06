@@ -64,8 +64,23 @@ curl http://localhost/api/overview
 
 然后在浏览器访问 `http://你的公网IP/`，应能看到前端页面；`http://你的公网IP/api/plots` 返回 JSON。
 
-> 说明：Docker 构建后端镜像需要访问 PyPI，若拉取慢，可在 `backend/Dockerfile` 的 `pip install` 前加
-> `-i https://mirrors.aliyun.com/pypi/simple/`。
+> 国内服务器拉 PyPI 慢时，`.env` 里的 `PIP_INDEX_URL` 已默认指向阿里云镜像。
+>
+> Docker Hub 在国内经常不可达。若 `docker compose up` 卡在拉取镜像，在 `/etc/docker/daemon.json` 写入镜像加速并重启：
+>
+> ```json
+> {
+>   "registry-mirrors": [
+>     "https://docker.m.daocloud.io",
+>     "https://docker.1ms.run",
+>     "https://docker.xuanyuan.me"
+>   ]
+> }
+> ```
+>
+> ```bash
+> sudo systemctl restart docker
+> ```
 
 ## 5. 日常更新
 
