@@ -1,8 +1,19 @@
-# 智农云图 · 智慧农田监测监管 WebGIS（AGRI·GIS）
+# 智农云图 · 智慧农田监测监管平台（AGRI·GIS）
 
-面向智慧农田「感知 → 理解 → 诊断 → 作业 → 装备」全链路的监测监管平台前端演示。
+面向智慧农田「感知 → 理解 → 诊断 → 作业 → 装备」全链路的监测监管平台。
 
-纯静态单页应用：原生 HTML / CSS / JavaScript，SVG 交互地图，无框架、无构建步骤、无后端依赖。
+前端为纯静态单页应用（原生 HTML / CSS / JavaScript，SVG 交互地图）；后端提供 FastAPI 接口与 PostgreSQL/PostGIS 空间数据服务，通过 Docker Compose 一键部署。
+
+## 架构
+
+```
+浏览器
+  │
+  ├── 静态前端（Nginx / GitHub Pages / OSS）
+  └── /api/* ──► FastAPI ──► PostgreSQL + PostGIS
+                     │
+                     └── 后续：Redis 队列 + 处理 worker（GDAL/PDAL）
+```
 
 ## 功能模块
 
@@ -14,34 +25,85 @@
 | 作业 | 作业任务规划与下发，地图联动显示规划路径 |
 | 装备 | 联网无人装备（无人机、农机等）状态与任务执行情况 |
 
-## 本地运行
-
-方式一（推荐，避免浏览器对本地文件的跨域限制）：
-
-```bash
-python3 -m http.server 8000 --directory dist
-```
-
-然后访问 <http://localhost:8000>。
-
-方式二：直接用浏览器打开 `dist/index.html`。
-
 ## 目录结构
 
 ```
 .
-├── dist/                 # 站点根目录（可直接部署到任意静态托管）
-│   ├── index.html        # 页面骨架与各业务面板
-│   ├── styles.css        # 全部样式
-│   ├── app.js            # 交互逻辑与内置演示数据
-│   └── assets/           # 底图影像等静态资源
-└── .openai/hosting.json  # 原构建工具的静态托管配置
+├── dist/                      # 前端静态站点（Nginx / Pages 的发布目录）
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   └── assets/
+├── backend/                   # FastAPI 服务
+│   ├── app/
+│   │   ├── main.py            # 路由
+│   │   ├── models.py          # SQLAlchemy 模型
+│   │   ├── schemas.py         # 请求/响应模型
+│   │   ├── db.py
+│   │   └── config.py
+│   ├── requirements.txt
+│   └── Dockerfile
+├── deploy/                    # 部署编排
+│   ├── docker-compose.yml     # nginx + api + postgis
+│   ├── nginx/default.conf
+│   ├── postgres/init/         # 建表与示例数据
+│   └── .env.example
+├── docs/aliyun-deploy.md      # 阿里云部署手册
+└── .github/workflows/pages.yml
 ```
 
-部署到 GitHub Pages 时，将发布目录设为 `dist/` 即可。
+## 本地运行
+
+### 只看前端
+
+```bash
+python3 -m http.server 8000 --directory dist
+# http://localhost:8000
+```
+
+### 完整后端 + 数据库
+
+需要 Docker：
+
+```bash
+cd deploy
+cp .env.example .env          # 修改 POSTGRES_PASSWORD
+docker compose up -d --build
+```
+
+- 前端：<http://localhost/>
+- 接口文档：<http://localhost/api/docs>
+- 健康检查：<http://localhost/api/health>
+
+### 不用 Docker 跑后端
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r backend/requirements.txt
+export DATABASE_URL="postgresql+psycopg://smartfarm:密码@localhost:5432/smartfarm"
+uvicorn app.main:app --reload --app-dir backend
+```
+
+## API 一览
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/health` | 服务与数据库健康检查 |
+| GET | `/api/plots` | 地块列表（含 GeoJSON 边界与最新一次监测值） |
+| GET | `/api/plots/{code}` | 单个地块详情 |
+| GET | `/api/plots/{code}/readings` | 历史监测序列 |
+| POST | `/api/plots/{code}/readings` | 写入一条监测数据 |
+| GET | `/api/tasks` | 作业任务列表 |
+| POST | `/api/tasks` | 创建作业任务 |
+| PATCH | `/api/tasks/{id}` | 更新任务状态 |
+| GET | `/api/overview` | 总览统计 |
+
+## 部署
+
+见 [docs/aliyun-deploy.md](docs/aliyun-deploy.md)：轻量应用服务器 + Docker Compose，先用公网 IP 访问，后续再补域名、备案与 HTTPS。
 
 ## 说明
 
-- 演示数据为前端内置的模拟数据，用于展示交互与信息架构，不代表真实地块情况。
-- 底图为杨凌区域影像，仅作界面展示用途。
-- 页面字体通过 Google Fonts 加载，离线环境下会回退到系统字体。
+- 前端目前仍使用 `dist/app.js` 内置的模拟数据，接入后端时改为 `fetch('/api/plots')` 即可（同域部署，无跨域问题）。
+- 示例地块坐标为杨凌一带的近似范围，仅用于演示。
+- 部署前务必修改 `deploy/.env` 中的数据库密码，该文件已被 `.gitignore` 排除。
