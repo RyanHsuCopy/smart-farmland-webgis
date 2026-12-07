@@ -16,3 +16,6 @@ venv/
 
 # Local secrets
 deploy/.env
+
+# Local visit counter
+backend/data/

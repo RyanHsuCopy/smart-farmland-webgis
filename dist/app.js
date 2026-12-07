@@ -1,43 +1,10 @@
 const fieldData = {
-  T06: { crop: "小麦试验田", area: "35.13", score: 88, moisture: "28.6", temp: "22.8", humidity: "63", ec: "0.46", ndvi: "0.76", ndre: "0.61", disease: 18, water: 32, phenotype: { height: 82, lai: 4.2, coverage: 82, chlorophyll: 46.8, density: 42.6, uniformity: 91, yield: 482 }, advice: "长势均匀，局部轻度缺水。建议在今日 17:00 后对西南区域补灌 8–10 mm。" },
+  T06: { crop: "中药材试验田", area: "35.13", score: 88, moisture: "28.6", temp: "22.8", humidity: "63", ec: "0.46", ndvi: "0.76", ndre: "0.61", disease: 18, water: 32, phenotype: { height: 82, lai: 4.2, coverage: 82, chlorophyll: 46.8, density: 42.6, uniformity: 91, yield: 482 }, advice: "长势均匀，局部轻度缺水。建议在今日 17:00 后对西南区域补灌 8–10 mm。" },
   T03: { crop: "玉米试验田", area: "46.20", score: 93, moisture: "33.4", temp: "23.1", humidity: "61", ec: "0.51", ndvi: "0.82", ndre: "0.68", disease: 12, water: 14, phenotype: { height: 186, lai: 5.1, coverage: 91, chlorophyll: 52.4, density: 5.8, uniformity: 94, yield: 618 }, advice: "冠层活力良好，未见显著病害斑块。保持当前水肥策略，3 天后复测。" },
   T02: { crop: "玉米试验田", area: "33.33", score: 71, moisture: "23.7", temp: "24.6", humidity: "56", ec: "0.43", ndvi: "0.64", ndre: "0.47", disease: 47, water: 68, phenotype: { height: 163, lai: 3.6, coverage: 67, chlorophyll: 39.6, density: 5.1, uniformity: 72, yield: 506 }, advice: "东侧发现疑似叶斑病与水分胁迫叠加区，建议派出 UAV-02 复核并生成变量施药处方。" },
-  T01: { crop: "小麦试验田", area: "50.10", score: 86, moisture: "30.8", temp: "23.5", humidity: "60", ec: "0.48", ndvi: "0.74", ndre: "0.58", disease: 16, water: 26, phenotype: { height: 79, lai: 4.0, coverage: 84, chlorophyll: 45.2, density: 41.3, uniformity: 88, yield: 469 }, advice: "总体长势稳定，西北角群体密度稍低，建议下次巡航提高该区域影像分辨率。" },
-  T09: { crop: "小麦试验田", area: "50.72", score: 81, moisture: "31.2", temp: "22.9", humidity: "64", ec: "0.57", ndvi: "0.69", ndre: "0.54", disease: 21, water: 18, phenotype: { height: 76, lai: 3.8, coverage: 79, chlorophyll: 43.1, density: 39.8, uniformity: 83, yield: 451 }, advice: "墒情适宜，土壤 EC 略高。建议减少下一轮追肥量 8%，并跟踪盐分变化。" },
+  T01: { crop: "中药材试验田", area: "50.10", score: 86, moisture: "30.8", temp: "23.5", humidity: "60", ec: "0.48", ndvi: "0.74", ndre: "0.58", disease: 16, water: 26, phenotype: { height: 79, lai: 4.0, coverage: 84, chlorophyll: 45.2, density: 41.3, uniformity: 88, yield: 469 }, advice: "总体长势稳定，西北角群体密度稍低，建议下次巡航提高该区域影像分辨率。" },
+  T09: { crop: "中药材试验田", area: "50.72", score: 81, moisture: "31.2", temp: "22.9", humidity: "64", ec: "0.57", ndvi: "0.69", ndre: "0.54", disease: 21, water: 18, phenotype: { height: 76, lai: 3.8, coverage: 79, chlorophyll: 43.1, density: 39.8, uniformity: 83, yield: 451 }, advice: "墒情适宜，土壤 EC 略高。建议减少下一轮追肥量 8%，并跟踪盐分变化。" },
   T14: { crop: "油菜试验田", area: "39.53", score: 67, moisture: "21.9", temp: "24.2", humidity: "54", ec: "0.41", ndvi: "0.58", ndre: "0.41", disease: 33, water: 76, phenotype: { height: 68, lai: 3.1, coverage: 61, chlorophyll: 37.4, density: 28.5, uniformity: 70, yield: 238 }, advice: "根区含水率持续低于阈值，已触发缺水预警。建议 2 小时内启动分区灌溉。" }
-};
-
-const constructionData = {
-  T06: { score: 91, grade: "优", flatness: 1.8, plough: 32, irrigation: 96, road: 94, facility: "22 / 23", drainage: 92, boundary: 98, acceptance: 89, issues: 1, issue: "西南支渠局部淤积", location: "西南侧 K0+180", severity: "关注", progress: 72, owner: "田间工程组", deadline: "09-29 18:00" },
-  T03: { score: 94, grade: "优", flatness: 1.4, plough: 34, irrigation: 98, road: 96, facility: "23 / 23", drainage: 96, boundary: 99, acceptance: 93, issues: 0, issue: "本期未发现建设质量缺陷", location: "全地块覆盖巡检", severity: "正常", progress: 100, owner: "质量巡检组", deadline: "已闭环" },
-  T02: { score: 76, grade: "中", flatness: 3.9, plough: 25, irrigation: 82, road: 86, facility: "19 / 23", drainage: 74, boundary: 91, acceptance: 78, issues: 3, issue: "东侧斗渠接缝渗漏", location: "东侧 K0+420", severity: "整改", progress: 43, owner: "水利施工组", deadline: "09-28 12:00" },
-  T01: { score: 89, grade: "良", flatness: 2.1, plough: 31, irrigation: 94, road: 91, facility: "21 / 23", drainage: 90, boundary: 96, acceptance: 88, issues: 1, issue: "北侧机耕路边坡轻微松动", location: "北侧道路 K0+095", severity: "关注", progress: 68, owner: "道路养护组", deadline: "09-30 10:00" },
-  T09: { score: 83, grade: "良", flatness: 2.8, plough: 29, irrigation: 88, road: 87, facility: "20 / 23", drainage: 84, boundary: 94, acceptance: 82, issues: 2, issue: "3 号涵管过水能力下降", location: "南侧排水口 C-03", severity: "整改", progress: 55, owner: "田间工程组", deadline: "09-29 16:00" },
-  T14: { score: 72, grade: "中", flatness: 4.2, plough: 24, irrigation: 79, road: 82, facility: "18 / 23", drainage: 70, boundary: 90, acceptance: 74, issues: 4, issue: "西北田块排水坡降不足", location: "西北角 P-07", severity: "预警", progress: 31, owner: "建设整改专班", deadline: "09-28 09:00" }
-};
-
-const understandingProfiles = {
-  crop: {
-    title: "作物三维建模",
-    short: "作物三维",
-    description: "融合低空影像、激光点云与光谱特征，恢复冠层表面、株高、叶倾角及群体空间结构。",
-    layers: ["冠层表面", "株高体", "叶倾角", "群体结构"],
-    score: 94
-  },
-  construction: {
-    title: "农田建设要素三维建模",
-    short: "建设要素三维",
-    description: "重建田面高程、沟渠、机耕路、泵站与地块边界，为建设质量诊断提供可量测三维底座。",
-    layers: ["田面高程", "沟渠管网", "田间道路", "设施构筑物"],
-    score: 91
-  }
-};
-
-const modelMethods = {
-  mesh: { label: "Mesh", tag: "可量测网格", description: "以三角网表达稳定几何，可直接开展长度、面积、体积与高差量测。", stats: [["三角面", "2.48M"], ["纹理", "8K"], ["几何精度", "2.6 cm"], ["更新", "09:18"]] },
-  oblique: { label: "倾斜摄影", tag: "实景纹理", description: "利用多视角航摄影像恢复高真实感实景模型，适合地块与设施全貌巡查。", stats: [["有效影像", "428 张"], ["航向重叠", "82%"], ["地面分辨率", "1.9 cm"], ["更新", "09:22"]] },
-  "3dgs": { label: "3DGS", tag: "实时新视角", description: "以三维高斯快速表达复杂冠层与设施细节，支持流畅漫游和多视角复核。", stats: [["高斯点", "1.86M"], ["实时渲染", "62 FPS"], ["PSNR", "31.8 dB"], ["更新", "09:26"]] },
-  world: { label: "世界模型", tag: "时空推演", description: "将观测、几何与农事过程统一到可预测状态空间，用于未来场景推演与作业决策。", stats: [["状态变量", "24 项"], ["预测时长", "72 h"], ["推演场景", "8 组"], ["更新", "实时"]] }
 };
 
 const recommendedDevice = { T06: "UAV-02", T03: "UAV-02", T02: "UAV-02", T01: "QD-01", T09: "UGV-01", T14: "UGV-01" };
@@ -50,18 +17,17 @@ const operationProfiles = {
 
 const sectionMeta = {
   perception: ["多源感知总览", "地块实时感知"],
-  understanding: ["农田状态理解", "农田状态理解"],
   diagnosis: ["农田状态诊断", "农田状态诊断"],
   operations: ["精准作业调度", "处方与路径规划"],
-  equipment: ["装备协同管控", "智能装备支撑"]
+  equipment: ["装备协同管控", "智能装备支撑"],
+  database: ["数据资源管理", "数据库管理"],
+  models: ["模型资源管理", "模型库"],
+  system: ["系统运行管理", "系统管理"]
 };
 
 let currentField = "T06";
 let currentSection = "perception";
 let currentDevice = recommendedDevice[currentField];
-let diagnosisMode = "crop";
-let understandingDomain = "crop";
-let understandingMethod = "3dgs";
 let mapScale = 1;
 let translate = { x: 0, y: 0 };
 let dragging = false;
@@ -114,66 +80,6 @@ function perceptionPanel(data) {
     </div>`;
 }
 
-function modelGraphic(domain, method) {
-  const grid = Array.from({ length: 7 }, (_, index) => `<path d="M${34 + index * 45} 150 178 78 ${326 - index * 45} 150"/>`).join("") +
-    Array.from({ length: 5 }, (_, index) => `<path d="M${46 + index * 20} ${144 - index * 13}H${314 - index * 20}"/>`).join("");
-  const cropRows = Array.from({ length: 18 }, (_, index) => {
-    const row = Math.floor(index / 6);
-    const col = index % 6;
-    const x = 82 + col * 39 + row * 13;
-    const y = 126 - row * 24 - (col % 2) * 3;
-    const h = 20 + ((index * 7) % 18);
-    return `<g class="crop-stem"><path d="M${x} ${y}v-${h}"/><path d="M${x} ${y-h+8}l-8-7M${x} ${y-h+12}l9-8"/><circle cx="${x}" cy="${y-h}" r="2.4"/></g>`;
-  }).join("");
-  const construction = `<g class="construction-shape"><path class="field-surface" d="M62 133 170 79 303 124 190 163Z"/><path class="road-shape" d="M80 139 98 147 225 89 207 83Z"/><path class="ditch-shape" d="M178 82 186 78 311 122 302 126Z"/><path class="ditch-shape" d="M62 132 71 128 194 160 188 165Z"/><path class="facility-shape" d="M234 92v-30l25-12 27 10v32l-27 13Z"/><path class="facility-roof" d="m234 62 25-13 27 11-27 14Z"/><path d="M112 119v-19l19-9 20 8v20"/></g>`;
-  const gaussians = Array.from({ length: 52 }, (_, index) => {
-    const x = 64 + ((index * 47) % 242);
-    const y = 58 + ((index * 29) % 86);
-    const r = 2 + (index % 4);
-    return `<circle class="gaussian-point gp-${index % 4}" cx="${x}" cy="${y}" r="${r}" style="--delay:${(index % 9) * -.18}s"/>`;
-  }).join("");
-  const methodLayer = method === "mesh"
-    ? `<g class="mesh-lines"><path d="M61 133 111 105 163 139 214 104 303 124M111 105l59-26 44 25 45-54M163 139l27 24 24-59 89 20M71 128l41-9 76 46M170 79l20 84"/></g>`
-    : method === "oblique"
-      ? `<g class="camera-layer"><g transform="translate(46 47)"><path d="m0 0 18 5-6 13-18-5Z"/><path d="m7 15 39 58M12 12l78 46"/></g><g transform="translate(299 39)"><path d="m0 0 18 6-7 13-18-6Z"/><path d="m4 16-36 58M11 14l-72 48"/></g></g>`
-      : method === "3dgs"
-        ? `<g class="gaussian-cloud">${gaussians}</g>`
-        : `<g class="world-layer"><path class="future ghost-one" d="M56 129 168 73 309 119 190 166Z"/><path class="future ghost-two" d="M51 124 166 66 315 114 190 169Z"/><path class="time-arrow" d="M71 45h218m0 0-13-8m13 8-13 8"/><text x="71" y="35">T0 观测</text><text x="244" y="35">T+72h 推演</text><circle cx="137" cy="45" r="3"/><circle cx="204" cy="45" r="3"/></g>`;
-  return `<svg viewBox="0 0 360 190" aria-hidden="true">
-    <defs><linearGradient id="modelGround" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#164537"/><stop offset="1" stop-color="#0d261e"/></linearGradient><filter id="pointGlow"><feGaussianBlur stdDeviation="2.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-    <g class="model-grid">${grid}</g><path class="model-ground" d="M45 150 178 78 316 149 188 179Z"/>
-    ${domain === "crop" ? `<g class="crop-model">${cropRows}</g>` : construction}
-    ${methodLayer}<g class="axis"><path d="M28 163h28M28 163v-25M28 163l-13 8"/><text x="58" y="166">X</text><text x="25" y="134">Z</text><text x="7" y="179">Y</text></g>
-  </svg>`;
-}
-
-function understandingPanel(data) {
-  const profile = understandingProfiles[understandingDomain];
-  const method = modelMethods[understandingMethod];
-  const score = Math.max(84, profile.score - (currentField === "T14" ? 6 : currentField === "T02" ? 3 : 0));
-  return `
-    <div class="understanding-switch" role="tablist" aria-label="农田状态理解对象">
-      <button class="${understandingDomain === "crop" ? "active" : ""}" data-understanding-domain="crop" role="tab" aria-selected="${understandingDomain === "crop"}"><span>01</span><b>作物三维建模</b><small>冠层 · 株型 · 群体</small></button>
-      <button class="${understandingDomain === "construction" ? "active" : ""}" data-understanding-domain="construction" role="tab" aria-selected="${understandingDomain === "construction"}"><span>02</span><b>农田建设要素三维建模</b><small>田面 · 渠路 · 设施</small></button>
-    </div>
-    <div class="field-summary model-summary"><div><h3>${currentField} · ${profile.title}</h3><p>${data.crop} · ${data.area} 亩 · 多源空间配准完成</p></div><div class="health-score" style="background:conic-gradient(var(--cyan) 0 ${score}%,#1b332b ${score}%)"><span>${score}</span></div></div>
-    <div class="model-source-strip"><span>RGB</span><span>LiDAR</span><span>多光谱</span><span>RTK</span><em>四源融合</em></div>
-    <div class="section-label"><b>三维建模方法</b><small>按需切换表达</small></div>
-    <div class="model-methods" role="tablist" aria-label="三维建模方法">
-      ${Object.entries(modelMethods).map(([key, item]) => `<button class="${understandingMethod === key ? "active" : ""}" data-model-method="${key}" role="tab" aria-selected="${understandingMethod === key}"><b>${item.label}</b><small>${item.tag}</small></button>`).join("")}
-    </div>
-    <div class="model-viewport domain-${understandingDomain} method-${understandingMethod}" aria-label="${currentField} ${profile.title} ${method.label} 三维预览">
-      ${modelGraphic(understandingDomain, understandingMethod)}
-      <div class="model-view-head"><span><i></i>LIVE MODEL</span><b>${method.label}</b></div>
-      <div class="model-view-foot"><span>${profile.short}</span><span>LOD 02</span><span>1 : 500</span></div>
-    </div>
-    <div class="model-stats">${method.stats.map(([label, value]) => `<article><span>${label}</span><b>${value}</b></article>`).join("")}</div>
-    <div class="section-label"><b>语义模型图层</b><small>点击控制显示</small></div>
-    <div class="model-layers">${profile.layers.map((layer, index) => `<button data-model-layer="${index}" aria-pressed="true"><i></i><span>${layer}</span><b>${index === 0 ? "主层" : "已加载"}</b></button>`).join("")}</div>
-    <div class="model-insight"><span>理解结果</span><p>${profile.description} 当前采用 <b>${method.label}</b> 表达，可作为下一步农田状态诊断的空间依据。</p></div>
-    <button class="dispatch-button" data-action="model-build">启动 ${currentField} · ${method.label} 重建任务 →</button>`;
-}
-
 function cropHealthDiagnosis(data) {
   return `
     <div class="field-summary"><div><h3>${currentField} · ${data.crop}</h3><p>多光谱 + LiDAR + RGB + 环境融合诊断</p></div><div class="health-score" style="background:conic-gradient(${data.score < 75 ? "var(--orange)" : "var(--green)"} 0 ${data.score}%,#1b332b ${data.score}%)"><span>${data.score}</span></div></div>
@@ -196,45 +102,8 @@ function cropHealthDiagnosis(data) {
     <button class="dispatch-button" data-action="diagnosis-dispatch">基于诊断生成作业方案 →</button>`;
 }
 
-function constructionQualityDiagnosis(data, quality) {
-  const scoreTone = quality.score < 80 ? "var(--orange)" : "var(--green)";
-  const severityClass = quality.severity === "正常" ? "normal" : quality.severity === "关注" ? "watch" : "alert";
-  return `
-    <div class="field-summary quality-summary"><div><h3>${currentField} · 建设质量</h3><p>${data.area} 亩 · 最近巡检 09-27 16:30</p></div><div class="health-score" style="background:conic-gradient(${scoreTone} 0 ${quality.score}%,#1b332b ${quality.score}%)"><span>${quality.score}</span></div></div>
-    <div class="quality-source-strip"><span>RTK 高程</span><span>LiDAR 点云</span><span>渠系 IoT</span><span>机器巡检</span></div>
-    <div class="section-label"><b>农田建设质量指标</b><small>综合等级 ${quality.grade}</small></div>
-    <div class="construction-metrics">
-      <article><span>田面平整误差<em>RTK</em></span><b>${quality.flatness}<small> cm</small></b><p>验收阈值 ≤ 3.0 cm</p></article>
-      <article><span>耕作层厚度<em>LiDAR</em></span><b>${quality.plough}<small> cm</small></b><p>目标厚度 ≥ 25 cm</p></article>
-      <article><span>排灌通达率<em>IoT</em></span><b>${quality.irrigation}<small>%</small></b><p>渠系水位与流量联测</p></article>
-      <article><span>道路完好率<em>巡检</em></span><b>${quality.road}<small>%</small></b><p>机耕路可达性评价</p></article>
-    </div>
-    <div class="facility-strip"><span>设施验收<b>${quality.facility}</b></span><span>待整改问题<b class="${quality.issues ? "warn-text" : ""}">${quality.issues} 项</b></span></div>
-    <div class="section-label"><b>建设要素监测</b><small>按地块动态更新</small></div>
-    <div class="quality-bars">
-      <div><span>排水能力</span><b>${quality.drainage}%</b><i><em style="width:${quality.drainage}%"></em></i></div>
-      <div><span>田块边界完整度</span><b>${quality.boundary}%</b><i><em style="width:${quality.boundary}%"></em></i></div>
-      <div><span>工程验收完成度</span><b>${quality.acceptance}%</b><i><em style="width:${quality.acceptance}%"></em></i></div>
-    </div>
-    <div class="section-label"><b>问题点位与整改监管</b><small>${quality.issues ? "持续跟踪" : "本期已闭环"}</small></div>
-    <article class="quality-issue ${severityClass}">
-      <div class="quality-issue-head"><span>${quality.severity}</span><b>${quality.issue}</b></div>
-      <p><i>定位</i>${currentField} · ${quality.location}</p>
-      <p><i>来源</i>机器狗巡检 + 工程影像复核</p>
-      <div class="rectification-line"><span>整改进度</span><b>${quality.progress}%</b></div>
-      <div class="rectification-progress"><i style="width:${quality.progress}%"></i></div>
-      <div class="quality-owner"><span>责任单位<b>${quality.owner}</b></span><span>完成时限<b>${quality.deadline}</b></span></div>
-    </article>
-    <div class="quality-actions"><button data-action="quality-locate">定位问题点</button><button class="primary" data-action="quality-workorder">生成整改工单 →</button></div>`;
-}
-
 function diagnosisPanel(data) {
-  return `
-    <div class="diagnosis-switch" role="tablist" aria-label="农田状态诊断分类">
-      <button class="${diagnosisMode === "crop" ? "active" : ""}" data-diagnosis-view="crop" role="tab" aria-selected="${diagnosisMode === "crop"}"><span>01</span><b>作物健康诊断</b><small>表型 · 病害 · 水分</small></button>
-      <button class="${diagnosisMode === "construction" ? "active" : ""}" data-diagnosis-view="construction" role="tab" aria-selected="${diagnosisMode === "construction"}"><span>02</span><b>农田建设质量诊断</b><small>工程 · 设施 · 整改</small></button>
-    </div>
-    ${diagnosisMode === "crop" ? cropHealthDiagnosis(data) : constructionQualityDiagnosis(data, constructionData[currentField])}`;
+  return cropHealthDiagnosis(data);
 }
 
 function prescriptionCells(field, device) {
@@ -294,29 +163,84 @@ function equipmentPanel() {
     <div class="equipment-list">${cards.map((d, i) => `<article class="equipment-card"><div class="equipment-main"><span class="device-icon ${d[7]}">${deviceIcon(d[0])}</span><div><h4>${d[1]}</h4><p>${d[2]}</p></div><span class="device-status ${i===1||i===2 ? "busy" : ""}">${d[3]}</span></div><div class="equipment-meta"><span>${d[0]==="IOT"?"供电":"电量"}<b>${d[4]}</b></span><span>${d[0]==="IOT"?"时延":"距任务点"}<b>${d[5]}</b></span><span>当前位置<b>${d[6]}</b></span>${d[0]!=="IOT" ? `<button class="mini-dispatch" data-device="${d[1].split(" ")[0]}">向该装备发布任务</button>` : ""}</div></article>`).join("")}</div>`;
 }
 
+
+function resourceIcon(kind) {
+  if (kind === "db") return `<svg viewBox="0 0 48 32" aria-hidden="true"><ellipse cx="24" cy="8" rx="12" ry="5"/><path d="M12 8v16c0 2.8 5.4 5 12 5s12-2.2 12-5V8"/><path d="M12 16c0 2.8 5.4 5 12 5s12-2.2 12-5"/></svg>`;
+  if (kind === "model") return `<svg viewBox="0 0 48 32" aria-hidden="true"><path d="m24 2 15 8-15 8-15-8 15-8Z"/><path d="m9 17 15 8 15-8"/><path d="m9 23 15 8 15-8"/></svg>`;
+  return `<svg viewBox="0 0 48 32" aria-hidden="true"><circle cx="24" cy="11" r="6"/><path d="M10 29c1.5-6 6.5-9 14-9s12.5 3 14 9"/><circle cx="38" cy="7" r="2.5"/></svg>`;
+}
+
+function databasePanel() {
+  const rows = [
+    ["plots", "地块表", "6 条", "空间表 · 已建索引", "正常"],
+    ["sensor_readings", "监测数据表", "12.4 万条", "按监测时间分区", "正常"],
+    ["tasks", "作业任务表", "328 条", "处方与执行记录", "正常"],
+    ["imagery", "影像元数据表", "1,206 条", "关联 OSS 对象", "同步中"]
+  ];
+  return `
+    <div class="fleet-summary"><div><b>18</b><small>数据表</small></div><div><b>4.2 TB</b><small>存储占用</small></div><div><b>99.9%</b><small>可用性</small></div></div>
+    <div class="section-label"><b>核心数据表</b><small>PostgreSQL · PostGIS</small></div>
+    <div class="equipment-list">${rows.map(r => `<article class="equipment-card"><div class="equipment-main"><span class="device-icon iot">${resourceIcon("db")}</span><div><h4>${r[1]}</h4><p>${r[0]} · ${r[3]}</p></div><span class="device-status ${r[4] === "正常" ? "" : "busy"}">${r[4]}</span></div><div class="equipment-meta"><span>记录数<b>${r[2]}</b></span><span>状态<b>${r[4]}</b></span></div></article>`).join("")}</div>
+    <div class="advice-box"><b>同步策略</b><p>每日 03:00 全量备份，变更数据每 5 分钟增量写入；备份文件保留 7 天。</p></div>
+    <button class="dispatch-button" data-module-action="数据库备份任务已创建">执行数据库备份 →</button>`;
+}
+
+function modelsPanel() {
+  const rows = [
+    ["作物长势评估", "LongGrowth v2.4", "准确率 94.2%", "在线"],
+    ["叶斑病识别", "LeafSpot v1.8", "准确率 91.5%", "在线"],
+    ["需水预测", "WaterDemand v3.1", "RMSE 0.18", "训练中"],
+    ["三维重建", "3DGS v1.2", "PSNR 31.8 dB", "在线"]
+  ];
+  return `
+    <div class="fleet-summary"><div><b>12</b><small>模型总数</small></div><div><b>8</b><small>在线服务</small></div><div><b>1</b><small>训练中</small></div></div>
+    <div class="section-label"><b>业务模型</b><small>推理服务 · GPU 集群</small></div>
+    <div class="equipment-list">${rows.map(r => `<article class="equipment-card"><div class="equipment-main"><span class="device-icon">${resourceIcon("model")}</span><div><h4>${r[0]}</h4><p>${r[1]} · ${r[2]}</p></div><span class="device-status ${r[3] === "在线" ? "" : "busy"}">${r[3]}</span></div><div class="equipment-meta"><span>版本<b>${r[1].split(" ").pop()}</b></span><span>指标<b>${r[2]}</b></span></div></article>`).join("")}</div>
+    <div class="advice-box"><b>模型更新</b><p>本周计划上线叶斑病识别 v1.9，需完成 2,400 张标注样本复核与 A/B 验证。</p></div>
+    <button class="dispatch-button" data-module-action="模型训练任务已提交">提交模型训练任务 →</button>`;
+}
+
+function systemPanel() {
+  const rows = [
+    ["用户与权限", "26 个账号 · 5 类角色", "角色权限已同步", "正常"],
+    ["数据备份", "每日 03:00 · 保留 7 天", "最近备份 03:00 成功", "正常"],
+    ["接口网关", "QPS 128 · 平均时延 32 ms", "限流与鉴权已启用", "正常"],
+    ["操作日志", "今日 1,284 条", "审计日志留存 180 天", "正常"]
+  ];
+  return `
+    <div class="fleet-summary"><div><b>26</b><small>系统用户</small></div><div><b>5</b><small>角色权限</small></div><div><b>2</b><small>待处理告警</small></div></div>
+    <div class="section-label"><b>系统运行</b><small>账号 · 备份 · 网关 · 日志</small></div>
+    <div class="equipment-list">${rows.map(r => `<article class="equipment-card"><div class="equipment-main"><span class="device-icon iot">${resourceIcon("user")}</span><div><h4>${r[0]}</h4><p>${r[1]}</p></div><span class="device-status">${r[3]}</span></div><div class="equipment-meta"><span>状态<b>${r[2]}</b></span></div></article>`).join("")}</div>
+    <div class="advice-box"><b>安全提示</b><p>建议每 90 天轮换一次接口密钥，并为管理员账号开启双因素认证。</p></div>
+    <button class="dispatch-button" data-module-action="系统设置已打开">打开系统设置 →</button>`;
+}
+
 function renderSidePanel() {
   const data = fieldData[currentField];
-  $("#sideKicker").textContent = currentSection === "equipment" ? "FLEET · ONLINE" : `FIELD · ${currentField}`;
+  const kickerMap = { equipment: "FLEET · ONLINE", database: "DATA · STORAGE", models: "MODELS · REGISTRY", system: "SYSTEM · ADMIN" };
+  $("#sideKicker").textContent = kickerMap[currentSection] || `FIELD · ${currentField}`;
   $("#sideTitle").textContent = sectionMeta[currentSection][1];
   $("#sectionTitle").textContent = sectionMeta[currentSection][0];
+  const statusMap = { perception: "实时", diagnosis: "实时", operations: "实时", equipment: "在线", database: "已同步", models: "在线", system: "运行中" };
+  $("#workspaceStatus").textContent = `· ${statusMap[currentSection] || "实时"}`;
   if (currentSection === "perception") sidePanel.innerHTML = perceptionPanel(data);
-  if (currentSection === "understanding") sidePanel.innerHTML = understandingPanel(data);
   if (currentSection === "diagnosis") sidePanel.innerHTML = diagnosisPanel(data);
   if (currentSection === "operations") sidePanel.innerHTML = operationsPanel(data);
   if (currentSection === "equipment") sidePanel.innerHTML = equipmentPanel();
+  if (currentSection === "database") sidePanel.innerHTML = databasePanel();
+  if (currentSection === "models") sidePanel.innerHTML = modelsPanel();
+  if (currentSection === "system") sidePanel.innerHTML = systemPanel();
   bindDynamicActions();
 }
 
 function switchSection(section) {
   if (section === "operations" && currentSection !== "operations") currentDevice = recommendedDevice[currentField];
-  if (section === "understanding" && currentSection !== "understanding") { understandingDomain = "crop"; understandingMethod = "3dgs"; }
-  if (section === "diagnosis" && currentSection !== "diagnosis") diagnosisMode = "crop";
   currentSection = section;
   document.body.dataset.section = section;
   $$("[data-section]").forEach(button => {
     const active = button.dataset.section === section;
     button.classList.toggle("is-active", active);
-    if (button.matches(".nav-item")) button.setAttribute("aria-pressed", active);
+    if (button.matches(".nav-item, .top-tab, .rail-item")) button.setAttribute("aria-pressed", active);
     if (button.matches(".stage-tab, .module-rail button")) button.setAttribute("aria-selected", active);
   });
   renderSidePanel();
@@ -336,42 +260,14 @@ function bindDynamicActions() {
     $("#doseValue").textContent = `${Number(event.target.value).toFixed(decimals)} ${event.target.dataset.unit}`;
   });
   $$('[data-device-choice]').forEach(button => button.addEventListener("click", () => { currentDevice = button.dataset.deviceChoice; renderSidePanel(); }));
-  $$('[data-understanding-domain]').forEach(button => button.addEventListener("click", () => { understandingDomain = button.dataset.understandingDomain; renderSidePanel(); }));
-  $$('[data-model-method]').forEach(button => button.addEventListener("click", () => { understandingMethod = button.dataset.modelMethod; renderSidePanel(); }));
-  $$('[data-model-layer]').forEach(button => button.addEventListener("click", () => {
-    const visible = button.getAttribute("aria-pressed") !== "false";
-    button.setAttribute("aria-pressed", String(!visible));
-    button.classList.toggle("off", visible);
-  }));
-  $$('[data-diagnosis-view]').forEach(button => button.addEventListener("click", () => { diagnosisMode = button.dataset.diagnosisView; renderSidePanel(); }));
   $$(".segmented button").forEach(button => button.addEventListener("click", () => { $$(".segmented button").forEach(item => item.classList.remove("active")); button.classList.add("active"); }));
   $$("[data-action='diagnosis-dispatch'], [data-action='operation-dispatch']").forEach(button => button.addEventListener("click", () => openMission(currentSection === "operations" ? currentDevice : recommendedDevice[currentField])));
-  $("[data-action='quality-locate']")?.addEventListener("click", () => {
-    const zone = $(`.field-zone[data-field='${currentField}']`);
-    zone?.classList.add("quality-focus");
-    $("#toast b").textContent = "建设质量问题已定位";
-    $("#toast small").textContent = `${currentField} · ${constructionData[currentField].location}`;
+  $$("[data-module-action]").forEach(button => button.addEventListener("click", () => {
+    $("#toast b").textContent = button.dataset.moduleAction;
+    $("#toast small").textContent = "操作已提交，后台处理中";
     $("#toast").classList.add("show");
-    setTimeout(() => { zone?.classList.remove("quality-focus"); $("#toast").classList.remove("show"); }, 3000);
-  });
-  $("[data-action='quality-workorder']")?.addEventListener("click", () => {
-    const quality = constructionData[currentField];
-    $("#toast b").textContent = "整改工单已生成";
-    $("#toast small").textContent = `QT-${currentField}-0927 · 已派发至${quality.owner}`;
-    $("#toast").classList.add("show");
-    setTimeout(() => $("#toast").classList.remove("show"), 3200);
-  });
-  $("[data-action='model-build']")?.addEventListener("click", () => {
-    const profile = understandingProfiles[understandingDomain];
-    const method = modelMethods[understandingMethod];
-    $("#toast b").textContent = "三维重建任务已创建";
-    $("#toast small").textContent = `${currentField} · ${profile.title} · ${method.label}`;
-    $("#toast").classList.add("show");
-    const feed = $("#activityFeed");
-    feed.insertAdjacentHTML("afterbegin", `<article>${activityVisual("MODEL", "三维重建")}<div><b>${currentField} ${method.label} 三维重建</b><small>${profile.short} · 数据校核与特征匹配</small></div><em class="status-tag running">构建中</em><div class="task-meta"><span>进度<b>12%</b></span><span>数据源<b>4 类</b></span><span>队列<b>#1</b></span></div><div class="task-progress"><i style="--task-progress:12%"></i></div></article>`);
-    while (feed.children.length > 4) feed.lastElementChild.remove();
-    setTimeout(() => $("#toast").classList.remove("show"), 3200);
-  });
+    setTimeout(() => $("#toast").classList.remove("show"), 3000);
+  }));
   $$(".mini-dispatch").forEach(button => button.addEventListener("click", () => openMission(button.dataset.device)));
 }
 
@@ -404,8 +300,8 @@ function publishMission(details = {}) {
   $("#toast small").textContent = `指令已发送至 ${device} · ${field}`;
   $("#toast").classList.add("show");
   const feed = $("#activityFeed");
-  feed.insertAdjacentHTML("afterbegin", `<article>${activityVisual(device.split("-")[0], "新任务")}<div><b>${device} ${type}</b><small>${field} · 指令已接收，等待起航</small></div><em class="status-tag running">已下发</em><div class="task-meta"><span>进度<b>6%</b></span><span>校核<b>通过</b></span><span>队列<b>#1</b></span></div><div class="task-progress"><i style="--task-progress:6%"></i></div></article>`);
-  while (feed.children.length > 4) feed.lastElementChild.remove();
+  feed?.insertAdjacentHTML("afterbegin", `<article>${activityVisual(device.split("-")[0], "新任务")}<div><b>${device} ${type}</b><small>${field} · 指令已接收，等待起航</small></div><em class="status-tag running">已下发</em><div class="task-meta"><span>进度<b>6%</b></span><span>校核<b>通过</b></span><span>队列<b>#1</b></span></div><div class="task-progress"><i style="--task-progress:6%"></i></div></article>`);
+  while (feed && feed.children.length > 4) feed.lastElementChild.remove();
   closeMission();
   setTimeout(() => $("#toast").classList.remove("show"), 3200);
   return { taskId: `TASK-${Date.now().toString().slice(-6)}`, status: "dispatched", field, device, type };
@@ -416,7 +312,7 @@ function registerWebMCP() {
   if (!context?.registerTool) return;
   const signal = new AbortController().signal;
   const safeRegister = tool => Promise.resolve(context.registerTool(tool, { signal })).catch(() => {});
-  safeRegister({ name: "read_field_status", title: "读取地块状态", description: "读取指定试验地块的实时感知、三维状态理解、作物健康与农田建设质量诊断摘要。", inputSchema: { type: "object", properties: { fieldId: { type: "string", enum: Object.keys(fieldData) } }, required: ["fieldId"], additionalProperties: false }, annotations: { readOnlyHint: true, untrustedContentHint: false }, execute(input) { if (!fieldData[input?.fieldId]) throw new Error("地块编号无效"); return { fieldId: input.fieldId, ...fieldData[input.fieldId], understanding: { domains: Object.keys(understandingProfiles), methods: Object.keys(modelMethods) }, construction: constructionData[input.fieldId] }; } });
+  safeRegister({ name: "read_field_status", title: "读取地块状态", description: "读取指定试验地块的实时感知与作物健康诊断摘要。", inputSchema: { type: "object", properties: { fieldId: { type: "string", enum: Object.keys(fieldData) } }, required: ["fieldId"], additionalProperties: false }, annotations: { readOnlyHint: true, untrustedContentHint: false }, execute(input) { if (!fieldData[input?.fieldId]) throw new Error("地块编号无效"); return { fieldId: input.fieldId, ...fieldData[input.fieldId] }; } });
   safeRegister({ name: "select_field", title: "选择地块", description: "在地图上选择地块并打开它的当前业务面板。", inputSchema: { type: "object", properties: { fieldId: { type: "string", enum: Object.keys(fieldData) }, section: { type: "string", enum: Object.keys(sectionMeta) } }, required: ["fieldId"], additionalProperties: false }, annotations: { readOnlyHint: false, untrustedContentHint: false }, execute(input) { selectField(input.fieldId); if (input.section) switchSection(input.section); return { selectedField: currentField, section: currentSection }; } });
   safeRegister({ name: "publish_operation_task", title: "发布作业任务", description: "向联网无人装备发布指定地块的作业任务，并在地图显示规划路径。", inputSchema: { type: "object", properties: { field: { type: "string", enum: Object.keys(fieldData) }, device: { type: "string", enum: ["UAV-02", "UGV-01", "QD-01"] }, type: { type: "string", enum: ["变量施药", "变量追肥", "分区灌溉", "多光谱巡检", "表型巡检", "病害复核"] } }, required: ["field", "device", "type"], additionalProperties: false }, annotations: { readOnlyHint: false, untrustedContentHint: false }, execute(input) { if (!fieldData[input?.field]) throw new Error("地块编号无效"); return publishMission(input); } });
 }
@@ -441,12 +337,99 @@ mapScene.addEventListener("pointermove", event => { if (!dragging) return; trans
 mapScene.addEventListener("pointerup", () => { dragging = false; });
 
 $("#globalDispatch").addEventListener("click", () => openMission());
-$("#loginButton").addEventListener("click", () => {
-  $("#toast b").textContent = "用户登录";
-  $("#toast small").textContent = "统一身份认证入口已就绪";
-  $("#toast").classList.add("show");
-  setTimeout(() => $("#toast").classList.remove("show"), 2800);
+const regionInfo = {
+  "辽阳试验基地": "面向经济作物育种与智慧农业验证，集成多源遥感、田间物联和无人装备协同作业。",
+  "本溪试验基地": "面向中药材与特色经济作物试验示范，集成多源遥感、田间物联和无人装备协同作业。"
+};
+
+function closeRegionMenu() {
+  $("#regionDropdown")?.classList.remove("open");
+  $("#regionButton")?.setAttribute("aria-expanded", "false");
+}
+
+$("#regionButton")?.addEventListener("click", event => {
+  event.stopPropagation();
+  const open = $("#regionDropdown").classList.toggle("open");
+  $("#regionButton").setAttribute("aria-expanded", String(open));
 });
+
+$$(".rail-menu-item").forEach(item => item.addEventListener("click", () => {
+  $$(".rail-menu-item").forEach(option => {
+    const active = option === item;
+    option.classList.toggle("is-active", active);
+    option.setAttribute("aria-selected", String(active));
+  });
+  const name = item.dataset.region;
+  $("#regionName").textContent = name;
+  if (regionInfo[name]) $("#regionBrief").textContent = regionInfo[name];
+  closeRegionMenu();
+  $("#toast b").textContent = "研究区域已切换";
+  $("#toast small").textContent = `当前：${name}`;
+  $("#toast").classList.add("show");
+  setTimeout(() => $("#toast").classList.remove("show"), 2600);
+}));
+
+document.addEventListener("click", event => {
+  if (!$("#regionDropdown")?.contains(event.target)) closeRegionMenu();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeRegionMenu();
+});
+const AUTH = { user: "admin", pass: "LNjzs123" };
+const AUTH_KEY = "smartfarm.auth";
+const loginGate = $("#loginGate");
+const loginForm = $("#loginForm");
+
+function isAuthed() { return sessionStorage.getItem(AUTH_KEY) === AUTH.user; }
+
+function applyAuth(authed) {
+  loginGate.classList.toggle("is-hidden", authed);
+  document.body.classList.toggle("login-open", !authed);
+  $("#loginLabel").textContent = authed ? AUTH.user : "用户登录";
+  $("#loginButton").setAttribute("aria-label", authed ? `当前用户 ${AUTH.user}` : "用户登录");
+  if (!authed) {
+    $("#loginError").textContent = "";
+    setTimeout(() => $("#loginUser").focus(), 60);
+  }
+}
+
+function toast(title, detail, ms = 2800) {
+  $("#toast b").textContent = title;
+  $("#toast small").textContent = detail;
+  $("#toast").classList.add("show");
+  setTimeout(() => $("#toast").classList.remove("show"), ms);
+}
+
+loginForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const user = $("#loginUser").value.trim();
+  const pass = $("#loginPass").value;
+  if (user === AUTH.user && pass === AUTH.pass) {
+    sessionStorage.setItem(AUTH_KEY, AUTH.user);
+    $("#loginPass").value = "";
+    applyAuth(true);
+    toast("登录成功", `欢迎，${user}`);
+  } else {
+    $("#loginError").textContent = "账号或密码错误，请重试";
+    loginGate.classList.add("shake");
+    setTimeout(() => loginGate.classList.remove("shake"), 320);
+    $("#loginPass").select();
+  }
+});
+
+$("#loginButton").addEventListener("click", () => {
+  if (isAuthed()) toast("当前登录用户", AUTH.user);
+  else applyAuth(false);
+});
+
+$(".avatar").addEventListener("click", () => {
+  if (!isAuthed()) { applyAuth(false); return; }
+  sessionStorage.removeItem(AUTH_KEY);
+  applyAuth(false);
+  toast("已退出登录", "请重新登录后继续使用");
+});
+
+applyAuth(isAuthed());
 $("#fullscreenButton").addEventListener("click", async () => {
   if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
   else await document.exitFullscreen?.();
@@ -460,8 +443,102 @@ $("#closeModal").addEventListener("click", closeMission);
 $("#cancelModal").addEventListener("click", closeMission);
 $("#missionModal").addEventListener("click", event => { if (event.target === $("#missionModal")) closeMission(); });
 $("#missionForm").addEventListener("submit", event => { event.preventDefault(); publishMission(); });
-$("#openQueue").addEventListener("click", () => { $("#toast b").textContent = "任务队列已同步"; $("#toast small").textContent = "当前 3 个任务执行中，1 个待处置"; $("#toast").classList.add("show"); setTimeout(() => $("#toast").classList.remove("show"), 2800); });
+$("#openQueue")?.addEventListener("click", () => { $("#toast b").textContent = "任务队列已同步"; $("#toast small").textContent = "当前 3 个任务执行中，1 个待处置"; $("#toast").classList.add("show"); setTimeout(() => $("#toast").classList.remove("show"), 2800); });
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeMission(); });
+
+const forecastDemo = [
+  ["今天", "晴", 1, -8],
+  ["明天", "多云", 0, -7],
+  ["周三", "小雪", -2, -9],
+  ["周四", "晴", -1, -10],
+  ["周五", "晴", 0, -8],
+  ["周六", "多云", 2, -6],
+  ["周日", "阴", 1, -7]
+];
+
+function renderForecast(days = forecastDemo) {
+  const host = $("#weatherForecast");
+  if (!host) return;
+  host.innerHTML = `<div class="forecast-days">${days.map(d => `<div class="forecast-day"><small>${d[0]}</small>${weatherIconHtml(d[4], d[1], 22)}<b>${d[1]}</b><span>${d[2]}°</span><em>${d[3]}°</em></div>`).join("")}</div>`;
+}
+
+function weatherIconHtml(icon, text = "", size = 16) {
+  const code = Number(icon) || 0;
+  const label = String(text);
+  let kind = "cloud";
+  let body = `<path d="M7 18a4 4 0 1 1 1-7.9A5 5 0 0 1 18 12a3 3 0 0 1-1 6H7Z"/>`;
+  if ((code >= 400 && code < 500) || /雪/.test(label)) {
+    kind = "snow";
+    body = `<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 3l-2 2M12 3l2 2M12 21l-2-2M12 21l2-2"/>`;
+  } else if ((code >= 300 && code < 400) || /雨/.test(label)) {
+    kind = "rain";
+    body = `<path d="M7 15a4 4 0 1 1 1-7.9A5 5 0 0 1 18 9a3 3 0 0 1-1 6H7Z"/><path d="M8 19l-1 1.5M12 19l-1 1.5M16 19l-1 1.5"/>`;
+  } else if (code === 100 || code === 150 || /^晴$/.test(label)) {
+    kind = "sun";
+    body = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>`;
+  }
+  return `<svg class="forecast-icon wi-${kind}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+}
+
+function forecastRow(day, index) {
+  let label = index === 0 ? "今天" : index === 1 ? "明天" : "";
+  if (!label) {
+    const date = new Date(`${day.date}T00:00:00`);
+    label = Number.isNaN(date.getTime()) ? String(day.date || "").slice(5) : `周${"日一二三四五六"[date.getDay()]}`;
+  }
+  return [label, day.text || "", day.temp_max ?? "--", day.temp_min ?? "--", day.icon];
+}
+
+function workAdvice(now, today) {
+  const text = `${now?.text || ""} ${today?.text || ""}`;
+  const temp = Number(now?.temp);
+  const wind = Number(String(now?.wind_scale || "").replace(/[^\d]/g, ""));
+  const hour = new Date().getHours();
+  if (/雨|雪|雷|雾|霾|沙尘/.test(text)) return "不宜作业";
+  if (Number.isFinite(temp) && (temp < 5 || temp > 35)) return "不宜作业";
+  if (Number.isFinite(wind) && wind >= 6) return "不宜作业";
+  if (hour >= 20 || hour < 6) return "夜间不宜作业";
+  return "适宜作业";
+}
+
+async function loadVisits() {
+  const counted = sessionStorage.getItem("smartfarm.visited");
+  try {
+    const res = await fetch(`/api/visits${counted ? "?hit=false" : ""}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    $("#visitCount").textContent = Number(data.count).toLocaleString("zh-CN");
+    if (!counted) sessionStorage.setItem("smartfarm.visited", "1");
+  } catch (err) {
+    console.warn("访问量接口不可用", err);
+    $("#visitCount").textContent = "—";
+  }
+}
+
+async function loadWeather() {
+  try {
+    const res = await fetch("/api/weather", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data.now) {
+      $("#weatherTemp").textContent = `${data.now.temp}°C`;
+      $("#weatherIcon").innerHTML = weatherIconHtml(data.now.icon, data.now.text, 26);
+      const today = Array.isArray(data.daily) && data.daily.length ? data.daily[0] : null;
+      const dayNote = today?.text && today.text !== data.now.text ? `今日${today.text}` : "";
+      $("#weatherDesc").textContent = [`${data.now.wind_dir} ${data.now.wind_scale}级`, data.now.text, dayNote, workAdvice(data.now, today)].filter(Boolean).join(" · ");
+    }
+    if (Array.isArray(data.daily) && data.daily.length) {
+      renderForecast(data.daily.map(forecastRow));
+    }
+  } catch (err) {
+    console.warn("天气接口不可用，沿用演示数据", err);
+  }
+}
+
+renderForecast();
+loadWeather();
+setInterval(loadWeather, 10 * 60 * 1000);
+loadVisits();
 
 updateClock();
 setInterval(updateClock, 1000);

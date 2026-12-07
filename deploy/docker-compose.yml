@@ -26,6 +26,12 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      QWEATHER_KEY: ${QWEATHER_KEY:-}
+      QWEATHER_HOST: ${QWEATHER_HOST:-}
+      WEATHER_LOCATION: ${WEATHER_LOCATION:-123.17,41.27}
+      VISITS_FILE: /srv/data/visits.json
+    volumes:
+      - visitdata:/srv/data
     depends_on:
       db:
         condition: service_healthy
@@ -43,3 +49,4 @@ services:
 
 volumes:
   pgdata:
+  visitdata:

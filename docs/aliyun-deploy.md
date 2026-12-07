@@ -40,7 +40,15 @@ cd smart-farmland-webgis/deploy
 cp .env.example .env
 ```
 
-编辑 `.env`，把 `POSTGRES_PASSWORD` 换成一段足够长的随机字符串（只含字母数字）：
+编辑 `.env`，把 `POSTGRES_PASSWORD` 换成一段足够长的随机字符串（只含字母数字）。
+如需天气功能，同时填入和风天气的 Key 与专属 API Host（免费订阅即可，控制台：<https://console.qweather.com>）：
+
+```env
+QWEATHER_KEY=你的Key
+QWEATHER_HOST=xxxx.re.qweatherapi.com
+WEATHER_LOCATION=123.17,41.27
+```
+
 
 ```bash
 openssl rand -hex 24
@@ -60,6 +68,7 @@ docker compose logs -f api   # Ctrl+C 退出
 curl http://localhost/api/health
 curl http://localhost/api/plots | head -c 400
 curl http://localhost/api/overview
+curl http://localhost/api/weather
 ```
 
 然后在浏览器访问 `http://你的公网IP/`，应能看到前端页面；`http://你的公网IP/api/plots` 返回 JSON。

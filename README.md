@@ -2,6 +2,8 @@
 
 面向智慧农田「感知 → 理解 → 诊断 → 作业 → 装备」全链路的监测监管平台。
 
+当前版本：**v0.2.0** · 变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+
 前端为纯静态单页应用（原生 HTML / CSS / JavaScript，SVG 交互地图）；后端提供 FastAPI 接口与 PostgreSQL/PostGIS 空间数据服务，通过 Docker Compose 一键部署。
 
 ## 架构
@@ -97,6 +99,8 @@ uvicorn app.main:app --reload --app-dir backend
 | POST | `/api/tasks` | 创建作业任务 |
 | PATCH | `/api/tasks/{id}` | 更新任务状态 |
 | GET | `/api/overview` | 总览统计 |
+| GET | `/api/weather` | 和风天气实况与未来 7 天预报（10 分钟缓存） |
+| GET | `/api/visits` | 访问量计数；`?hit=false` 只读不累加 |
 
 ## 部署
 

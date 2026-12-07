@@ -9,6 +9,7 @@ WORKDIR /srv
 ARG PIP_INDEX_URL=https://pypi.org/simple
 
 RUN adduser --disabled-password --gecos "" appuser
+RUN mkdir -p /srv/data && chown appuser:appuser /srv/data
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -i "$PIP_INDEX_URL" -r requirements.txt

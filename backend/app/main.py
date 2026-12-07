@@ -11,6 +11,8 @@ from .config import settings
 from .db import get_db
 from .models import Plot, SensorReading, Task
 from .schemas import ReadingIn, TaskIn, TaskOut
+from .visits import router as visits_router
+from .weather import router as weather_router
 
 app = FastAPI(
     title="智慧农田监测监管 API",
@@ -20,6 +22,9 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
     swagger_ui_oauth2_redirect_url="/api/docs/oauth2-redirect",
 )
+
+app.include_router(weather_router)
+app.include_router(visits_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -203,3 +208,12 @@ def overview(db: Session = Depends(get_db)) -> dict:
             select(func.count()).select_from(Task).where(Task.status == "pending")
         ),
     }
+
+
+from pathlib import Path
+
+from fastapi.staticfiles import StaticFiles
+
+_dist = Path(__file__).resolve().parents[2] / "dist"
+if _dist.is_dir():
+    app.mount("/", StaticFiles(directory=str(_dist), html=True), name="static")
