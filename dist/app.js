@@ -586,6 +586,16 @@ loadWeather();
 setInterval(loadWeather, 10 * 60 * 1000);
 loadVisits();
 
+function updateUiScale() {
+  const scale = Math.max(1, Math.min(window.innerWidth / 1600, window.innerHeight / 1000));
+  document.documentElement.style.setProperty("--ui-scale", scale.toFixed(3));
+  document.body.classList.toggle("ui-scaled", scale > 1.001);
+}
+
+window.addEventListener("resize", updateUiScale);
+document.addEventListener("fullscreenchange", updateUiScale);
+updateUiScale();
+
 updateClock();
 setInterval(updateClock, 1000);
 renderSidePanel();

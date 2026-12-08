@@ -609,3 +609,7 @@ body.login-open { overflow: hidden; }
 .account-item svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .account-item:hover { background: rgba(255, 255, 255, .05); }
 .account-item.danger { color: var(--orange); }
+
+body.ui-scaled { overflow: hidden; }
+body.ui-scaled .app-shell { transform: scale(var(--ui-scale, 1)); transform-origin: top left; width: calc(100vw / var(--ui-scale, 1)); height: calc(100vh / var(--ui-scale, 1)); min-height: 0; }
+body.ui-scaled .login-card { transform: scale(var(--ui-scale, 1)); }
