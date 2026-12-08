@@ -375,13 +375,22 @@ document.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeRegionMenu();
 });
-const AUTH = { user: "admin", pass: "LNjzs123" };
+const ACCOUNTS = [
+  { user: "admin", pass: "LNjzs123" },
+  { user: "admin2", pass: "LNjzs123" }
+];
 const AUTH_KEY = "smartfarm.auth";
 const loginGate = $("#loginGate");
 const loginForm = $("#loginForm");
 const accountMenu = $("#accountMenu");
 
-function isAuthed() { return sessionStorage.getItem(AUTH_KEY) === AUTH.user; }
+function currentUser() {
+  return sessionStorage.getItem(AUTH_KEY) || "";
+}
+
+function isAuthed() {
+  return ACCOUNTS.some(account => account.user === currentUser());
+}
 
 function closeAccountMenu() {
   accountMenu.classList.remove("open");
@@ -392,9 +401,10 @@ function applyAuth(authed) {
   loginGate.classList.toggle("is-hidden", authed);
   document.body.classList.toggle("login-open", !authed);
   closeAccountMenu();
-  $("#loginLabel").textContent = authed ? AUTH.user : "用户登录";
-  $("#loginButton").setAttribute("aria-label", authed ? `当前用户 ${AUTH.user}` : "用户登录");
-  $("#accountName").textContent = AUTH.user;
+  const name = currentUser();
+  $("#loginLabel").textContent = authed ? name : "用户登录";
+  $("#loginButton").setAttribute("aria-label", authed ? `当前用户 ${name}` : "用户登录");
+  $("#accountName").textContent = name || "未登录";
   if (!authed) {
     $("#loginError").textContent = "";
     setTimeout(() => $("#loginUser").focus(), 60);
@@ -412,11 +422,12 @@ loginForm.addEventListener("submit", event => {
   event.preventDefault();
   const user = $("#loginUser").value.trim();
   const pass = $("#loginPass").value;
-  if (user === AUTH.user && pass === AUTH.pass) {
-    sessionStorage.setItem(AUTH_KEY, AUTH.user);
+  const account = ACCOUNTS.find(item => item.user === user && item.pass === pass);
+  if (account) {
+    sessionStorage.setItem(AUTH_KEY, account.user);
     $("#loginPass").value = "";
     applyAuth(true);
-    toast("登录成功", `欢迎，${user}`);
+    toast("登录成功", `欢迎，${account.user}`);
   } else {
     $("#loginError").textContent = "账号或密码错误，请重试";
     loginGate.classList.add("shake");
