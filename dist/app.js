@@ -379,14 +379,22 @@ const AUTH = { user: "admin", pass: "LNjzs123" };
 const AUTH_KEY = "smartfarm.auth";
 const loginGate = $("#loginGate");
 const loginForm = $("#loginForm");
+const accountMenu = $("#accountMenu");
 
 function isAuthed() { return sessionStorage.getItem(AUTH_KEY) === AUTH.user; }
+
+function closeAccountMenu() {
+  accountMenu.classList.remove("open");
+  $("#loginButton").setAttribute("aria-expanded", "false");
+}
 
 function applyAuth(authed) {
   loginGate.classList.toggle("is-hidden", authed);
   document.body.classList.toggle("login-open", !authed);
+  closeAccountMenu();
   $("#loginLabel").textContent = authed ? AUTH.user : "用户登录";
   $("#loginButton").setAttribute("aria-label", authed ? `当前用户 ${AUTH.user}` : "用户登录");
+  $("#accountName").textContent = AUTH.user;
   if (!authed) {
     $("#loginError").textContent = "";
     setTimeout(() => $("#loginUser").focus(), 60);
@@ -417,9 +425,36 @@ loginForm.addEventListener("submit", event => {
   }
 });
 
-$("#loginButton").addEventListener("click", () => {
-  if (isAuthed()) toast("当前登录用户", AUTH.user);
-  else applyAuth(false);
+$("#loginButton").addEventListener("click", event => {
+  if (!isAuthed()) {
+    applyAuth(false);
+    return;
+  }
+  event.stopPropagation();
+  const open = accountMenu.classList.toggle("open");
+  $("#loginButton").setAttribute("aria-expanded", String(open));
+});
+
+$$("[data-account-action]").forEach(button => button.addEventListener("click", () => {
+  const action = button.dataset.accountAction;
+  sessionStorage.removeItem(AUTH_KEY);
+  applyAuth(false);
+  if (action === "switch") {
+    $("#loginUser").value = "";
+    $("#loginPass").value = "";
+    setTimeout(() => $("#loginUser").focus(), 80);
+    toast("切换账户", "请使用其他账户登录");
+  } else {
+    toast("已退出登录", "请重新登录后继续使用");
+  }
+}));
+
+document.addEventListener("click", event => {
+  if (!accountMenu.contains(event.target)) closeAccountMenu();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeAccountMenu();
 });
 
 $(".avatar").addEventListener("click", () => {

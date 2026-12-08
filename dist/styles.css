@@ -597,3 +597,15 @@ body.login-open { overflow: hidden; }
 .login-foot { margin: 0; text-align: center; color: var(--muted); font-size: 9px; }
 .login-gate.shake .login-card { animation: loginShake .3s ease; }
 @keyframes loginShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+.account-menu { position: relative; }
+.account-dropdown { position: absolute; right: 0; top: calc(100% + 8px); z-index: 90; width: 186px; padding: 6px; border: 1px solid var(--line-strong); border-radius: 12px; background: #0b1828; box-shadow: 0 18px 45px rgba(0, 0, 0, .5); display: none; }
+.account-menu.open .account-dropdown { display: grid; gap: 2px; }
+.account-menu.open #loginButton { color: var(--green); border-color: rgba(99, 237, 172, .28); background: rgba(99, 237, 172, .06); }
+.account-head { padding: 7px 10px 9px; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+.account-head small { color: var(--muted); font-size: 9px; }
+.account-head b { font-size: 13px; }
+.account-item { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--text); text-align: left; font-size: 12px; cursor: pointer; }
+.account-item svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.account-item:hover { background: rgba(255, 255, 255, .05); }
+.account-item.danger { color: var(--orange); }
