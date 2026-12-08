@@ -2,7 +2,7 @@
 
 面向智慧农田「感知 → 理解 → 诊断 → 作业 → 装备」全链路的监测监管平台。
 
-当前版本：**v0.2.0** · 变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：**v0.2.1** · 变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 前端为纯静态单页应用（原生 HTML / CSS / JavaScript，SVG 交互地图）；后端提供 FastAPI 接口与 PostgreSQL/PostGIS 空间数据服务，通过 Docker Compose 一键部署。
 
